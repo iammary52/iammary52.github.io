@@ -48,8 +48,8 @@
     {
       "type": "오는 편",
       "date": "2026-12-24",
-      "flightNo": "OZ602",
-      "operatedBy": "",
+      "flightNo": "KE404",
+      "operatedBy": "대한항공",
       "aircraft": "A380",
       "departure": {
         "code": "SYD",
@@ -65,7 +65,8 @@
       "fare": "비즈니스",
       "bookingClass": "U",
       "mileage": "51,840마일",
-      "status": "확약"
+      "status": "확약",
+      "note": "항공편명 변경: OZ602 → KE404 · 출도착 시간/공항/기종 등 기존 예약조건 동일"
     }
   ],
   "schedule": [
@@ -206,17 +207,17 @@
     },
     {
       "date": "2026-12-22",
-      "dayTitle": "Circular Quay 이동 · 오페라하우스",
+      "dayTitle": "W Sydney 체크인 · 오페라하우스",
       "items": [
         {
           "time": "오전",
           "title": "Wildlife Retreat 체크아웃",
-          "detail": "Circular Quay/The Rocks 쪽으로 이동"
+          "detail": "Taronga에서 Darling Harbour 방향 이동"
         },
         {
           "time": "오후",
-          "title": "Circular Quay 근처 호텔 체크인",
-          "detail": "12/22~12/24 2박 · 호텔 미정"
+          "title": "W Sydney 체크인",
+          "detail": "12/22~12/24 2박 · Darling Harbour"
         },
         {
           "time": "오후~저녁",
@@ -227,12 +228,17 @@
     },
     {
       "date": "2026-12-23",
-      "dayTitle": "Circular Quay · 마지막 전일",
+      "dayTitle": "W Sydney · 마지막 전일",
       "items": [
         {
-          "time": "종일",
+          "time": "낮",
           "title": "The Rocks·Circular Quay 자유일정",
-          "detail": "오페라하우스 주변 재방문·쇼핑·식사·귀국 준비"
+          "detail": "오페라하우스 주변 재방문·쇼핑·산책"
+        },
+        {
+          "time": "저녁",
+          "title": "Darling Harbour 복귀",
+          "detail": "W Sydney 주변 저녁·야경·귀국 준비"
         }
       ]
     },
@@ -242,13 +248,13 @@
       "items": [
         {
           "time": "아침",
-          "title": "Circular Quay 숙소 체크아웃",
-          "detail": "공항 이동"
+          "title": "W Sydney 체크아웃",
+          "detail": "시드니공항 이동"
         },
         {
           "time": "10:20",
           "title": "시드니 출발",
-          "detail": "OZ602 · A380 · 비즈니스(U) · 51,840마일"
+          "detail": "대한항공 KE404 · A380 · 비즈니스(U) · 기존 OZ602에서 편명 변경"
         },
         {
           "time": "19:00",
@@ -269,7 +275,7 @@
       "category": "항공",
       "name": "시드니 → 인천",
       "status": "확약",
-      "detail": "2026.12.24(목) 10:20 SYD → 19:00 ICN · OZ602 · A380 · 비즈니스(U) · 51,840마일"
+      "detail": "2026.12.24(목) 10:20 SYD → 19:00 ICN · 대한항공 KE404 · A380 · 비즈니스(U) · 51,840마일 · 기존 OZ602에서 편명 변경"
     },
     {
       "category": "숙박",
@@ -285,9 +291,9 @@
     },
     {
       "category": "숙박",
-      "name": "Circular Quay 근처 호텔",
-      "status": "후보 검토",
-      "detail": "12/22 체크인 → 12/24 체크아웃 · 2박 · The Rocks / Circular Quay"
+      "name": "W Sydney",
+      "status": "숙박 확정",
+      "detail": "12/22 체크인 → 12/24 체크아웃 · 2박 · Darling Harbour · 31 Wheat Road"
     },
     {
       "category": "교통",
@@ -355,11 +361,11 @@
     },
     {
       "category": "후반 2박",
-      "name": "Circular Quay 근처 호텔",
-      "recommendation": "후보 검토",
-      "detail": "12/22~24. 오페라하우스·The Rocks·하버브리지 중심.",
-      "price": "호텔 비교 필요",
-      "url": "https://www.google.com/maps/search/?api=1&query=Circular+Quay+hotel"
+      "name": "W Sydney",
+      "recommendation": "확정",
+      "detail": "12/22~24 후반 2박. Darling Harbour에 다시 머물면서 Opera House·Circular Quay·The Rocks 일정 진행.",
+      "price": "예약 상세 추후 추가",
+      "url": "https://www.marriott.com/en-us/hotels/sydwh-w-sydney/overview/"
     }
   ],
   "checklist": [
@@ -368,14 +374,15 @@
     "12/19 21:00 Darling Harbour 불꽃놀이 위치 확정",
     "12/20 Blue Mountains 기차 일정 확정",
     "Wildlife Retreat at Taronga 예약 완료 · Animal View Room · A$943.00",
-    "Circular Quay 12/22~24 호텔 결정",
+    "W Sydney 12/22~24 숙박 확정",
     "Opera House 일정 세부 확정",
     "공항 ↔ 숙소 이동 방법 결정",
     "호주 입국 허가/비자 확인",
     "여행자보험 가입",
     "아이 여행 준비물 체크",
     "12/18 Sydney Fish Market 해산물 장보기 계획",
-    "12/20 스테이크용 고기·곁들임 장보기"
+    "12/20 스테이크용 고기·곁들임 장보기",
+    "귀국편 편명 KE404 변경 확인"
   ],
   "lodgingPlan": [
     {
@@ -407,12 +414,12 @@
       "endDate": "2026-12-24",
       "period": "12/22(화) → 12/24(목)",
       "nights": "2박",
-      "name": "Circular Quay 근처 호텔",
-      "area": "The Rocks · Circular Quay",
-      "status": "후보 검토 중",
-      "tone": "tbd",
-      "detail": "오페라하우스·하버브리지·The Rocks 중심. 12/22 체크인 후 오페라하우스 일정은 이 숙박 구간에 배치.",
-      "url": "https://www.google.com/maps/search/?api=1&query=Circular+Quay+hotel"
+      "name": "W Sydney",
+      "area": "Darling Harbour · 31 Wheat Road",
+      "status": "숙박 확정",
+      "tone": "planned",
+      "detail": "후반 2박은 W Sydney. 다시 Darling Harbour 베이스로 돌아와 오페라하우스·Circular Quay·The Rocks 일정도 이동해서 진행.",
+      "url": "https://www.marriott.com/en-us/hotels/sydwh-w-sydney/overview/"
     }
   ],
   "summaryCalendar": [
@@ -485,12 +492,12 @@
       "date": "2026-12-22",
       "day": "화",
       "label": "DAY 6",
-      "stay": "Circular Quay 근처 호텔",
-      "stayStatus": "후보 검토",
+      "stay": "W Sydney",
+      "stayStatus": "숙박 확정",
       "events": [
         "Taronga 체크아웃",
-        "Circular Quay 이동",
-        "Opera House"
+        "W Sydney 체크인",
+        "Opera House · Circular Quay"
       ],
       "type": "move"
     },
@@ -498,10 +505,11 @@
       "date": "2026-12-23",
       "day": "수",
       "label": "DAY 7",
-      "stay": "Circular Quay 근처 호텔",
-      "stayStatus": "후보 검토",
+      "stay": "W Sydney",
+      "stayStatus": "숙박 확정",
       "events": [
         "The Rocks·Circular Quay",
+        "Darling Harbour",
         "마지막 전일"
       ],
       "type": "city"
@@ -513,7 +521,8 @@
       "stay": "귀국",
       "stayStatus": "확정",
       "events": [
-        "10:20 시드니 출발",
+        "W Sydney 체크아웃",
+        "10:20 시드니 출발 KE404",
         "19:00 인천 도착"
       ],
       "type": "departure"
@@ -607,80 +616,66 @@
       ]
     },
     {
-      "id": "sebel",
-      "title": "Circular Quay / The Rocks 후반 숙소",
-      "subtitle": "12/22~24 · 호텔 미정",
-      "hotelNote": "후반 2박 호텔이 확정되면 숙소 기준으로 다시 세분화 예정. 현재는 Circular Quay/The Rocks 도보권 후보.",
+      "id": "w-sydney",
+      "title": "W Sydney",
+      "subtitle": "12/22~24 · Darling Harbour 후반 2박",
+      "hotelNote": "후반 2박은 W Sydney 확정. Darling Harbour에서 저녁과 한잔을 즐기고, 낮에는 Circular Quay·Opera House·The Rocks 쪽으로 이동하는 구성이 자연스러움.",
       "items": [
         {
-          "name": "Quartier Bistro & Bar",
-          "category": "Sebel 내부 · 프렌치 비스트로",
+          "name": "BTWN",
+          "category": "W Sydney · 시그니처 레스토랑",
           "walk": "호텔 내부",
-          "price": "약 A$45~80/인",
-          "hours": "일–월 07:00–10:00 · 화–수 07:00–10:00 / 15:00–21:00 · 목–토 07:00–10:00 / 12:00–14:30 / 15:00–21:00",
-          "note": "호텔 안에서 편하게 먹고 한잔하기 좋은 선택. 화–토 15:00–18:00 해피아워 안내도 있음.",
+          "price": "약 A$60~120+/인",
+          "hours": "운영시간은 예약 전 공식 페이지 재확인 권장",
+          "note": "W Sydney의 메인 다이닝. 후반 일정 중 호텔에서 한 번 편하게 저녁 먹기 좋은 선택.",
           "tags": [
             "호텔 내부",
-            "프렌치",
-            "해피아워"
+            "모던 호주식",
+            "저녁"
           ],
-          "url": "https://www.therocks.com/eat-drink/quartier-bistro-bar"
+          "url": "https://www.marriott.com/en-us/hotels/sydwh-w-sydney/dining/"
         },
         {
-          "name": "Endeavour Tap Rooms",
-          "category": "The Rocks · 브루펍",
-          "walk": "The Rocks 도보권",
-          "price": "약 A$30~55/인",
-          "hours": "일 11:30–22:00 · 월–목 12:00–22:00 · 금–토 11:30–24:00",
-          "note": "호주식 펍 음식 + 맥주. 아이와 캐주얼하게 저녁 먹고 부모는 맥주 한잔하기 좋음.",
+          "name": "29/30",
+          "category": "W Sydney · 루프톱 바",
+          "walk": "호텔 내부",
+          "price": "칵테일 중심 약 A$25~50+/인",
+          "hours": "운영시간은 공식 페이지 재확인 권장",
+          "note": "Darling Harbour 전망으로 한잔하기 좋은 W Sydney 루프톱 바. 가족 일정 후 부부가 잠깐 한잔할 때 후보.",
           "tags": [
-            "가족 OK",
-            "맥주",
-            "캐주얼"
+            "루프톱",
+            "칵테일",
+            "하버뷰"
           ],
-          "url": "https://www.endeavourtaprooms.com.au/"
+          "url": "https://www.marriott.com/en-us/hotels/sydwh-w-sydney/dining/"
         },
         {
-          "name": "Fish at the Rocks",
-          "category": "The Rocks · 해산물",
-          "walk": "The Rocks 도보권",
-          "price": "약 A$50~90+/인",
-          "hours": "월–금 점심 12:00–14:15 · 저녁 매일 17:30–20:45",
-          "note": "조용하게 해산물과 와인 먹고 싶은 날 후보. 오래된 The Rocks 로컬 느낌.",
+          "name": "Nick’s Seafood Restaurant",
+          "category": "Cockle Bay Wharf · 해산물",
+          "walk": "도보권",
+          "price": "약 A$70~120+/인",
+          "hours": "월–토 11:30–15:00 / 17:00–22:00 · 일 11:30–22:00",
+          "note": "W Sydney에서 가까운 Cockle Bay 해산물 레스토랑. 마지막 이틀 특별 저녁 후보.",
           "tags": [
             "해산물",
             "와인",
-            "조용한 저녁"
+            "워터프런트"
           ],
-          "url": "https://fishattherocks.com.au/"
+          "url": "https://www.nicksgroup.com.au/venue/nicks-seafood-restaurant/"
         },
         {
-          "name": "The Glenmore Hotel",
-          "category": "The Rocks · 루프톱 펍",
-          "walk": "The Rocks 도보권",
-          "price": "약 A$25~45/인",
-          "hours": "일–목 11:00–24:00 · 금–토 11:00–01:00 · 주방 12:00–22:00",
-          "note": "버거 A$25, 슈니첼 A$27, 스테이크 A$36부터 등 비교적 부담이 적음. 루프톱에서 하버뷰 보며 맥주 한잔하기 좋음.",
+          "name": "Bungalow 8",
+          "category": "King Street Wharf · 캐주얼 바",
+          "walk": "도보권",
+          "price": "약 A$30~55/인",
+          "hours": "일–월 12:00–23:00 · 화–수 12:00–24:00 · 목 12:00–01:00 · 금–토 12:00–03:00",
+          "note": "가볍게 먹고 맥주·칵테일 한잔하기 좋은 워터프런트 선택.",
           "tags": [
-            "가성비",
-            "루프톱",
-            "맥주"
+            "캐주얼",
+            "맥주",
+            "한잔"
           ],
-          "url": "https://www.theglenmore.com.au/menu"
-        },
-        {
-          "name": "Maybe Sammy",
-          "category": "The Rocks · 칵테일 바",
-          "walk": "The Rocks 도보권",
-          "price": "칵테일 중심 약 A$25~50+/인",
-          "hours": "화–목 17:00–24:00 · 금–토 17:00–01:00",
-          "note": "부부끼리 한잔할 수 있을 때 별도 후보. 세계적으로 유명한 칵테일 바로, 가족 동반/미성년자 입장은 현장 규정 확인 필요.",
-          "tags": [
-            "부부 한잔",
-            "칵테일",
-            "성인 위주"
-          ],
-          "url": "https://www.maybesammy.com/"
+          "url": "https://bungalow8sydney.com.au/eat-drink/"
         }
       ]
     }
@@ -764,6 +759,13 @@
       "addOnTotal": "A$75.00",
       "totalCost": "A$943.00",
       "detail": "Retreat Experience · 세금·수수료 포함"
+    },
+    {
+      "name": "W Sydney",
+      "period": "2026.12.22 ~ 12.24 · 2박",
+      "location": "31 Wheat Road, Darling Harbour",
+      "status": "숙박 확정",
+      "detail": "객실 타입·총액·예약번호는 추후 추가"
     }
   ],
   "stayComparisons": [
