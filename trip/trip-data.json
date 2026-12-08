@@ -598,8 +598,8 @@
     {
       "id": "adina",
       "title": "Adina Apartment Hotel Darling Harbour",
-      "subtitle": "12/17~21 · 달링하버 베이스",
-      "hotelNote": "불꽃놀이 있는 토요일은 Cockle Bay/King Street Wharf 쪽에서 저녁 먹고 21:00 불꽃놀이로 이어가기 좋음.",
+      "subtitle": "12/17–21 · 바랑가루 · 킹스트리트워프",
+      "hotelNote": "12/18은 Wild Sage, 12/19는 요코초를 첫 후보로. 12/20 블루마운틴에서 돌아온 뒤에는 숙소에서 스테이크를 굽거나 바로 근처에서 외식.",
       "items": [
         {
           "name": "Wild Sage Barangaroo",
@@ -612,21 +612,74 @@
             "아침 추천",
             "바랑가루"
           ],
-          "url": "https://wildsage.com.au/ws-menu/"
+          "url": "https://wildsage.com.au/ws-menu/",
+          "meal": "breakfast",
+          "pick": true,
+          "mapQuery": "Wild Sage Barangaroo Sydney"
         },
         {
           "name": "Shoreline Kitchen",
           "category": "Adina 1층 · 모던 호주식",
           "walk": "호텔 내부",
           "price": "약 A$25~45/인",
-          "hours": "매일 07:00–15:00",
+          "hours": "조식 07:00부터",
           "note": "12/18 조식 대안. 이동 없이 호텔 로비층에서 식사. 폴디드 에그 A$19, 에그 베네딕트 A$26.",
           "tags": [
             "호텔 내부",
             "브런치",
             "가벼운 식사"
           ],
-          "url": "https://adinahotels.com/en/apartments/sydney-darling-harbour/dining/"
+          "url": "https://adinahotels.com/en/apartments/sydney-darling-harbour/dining/",
+          "meal": "breakfast",
+          "mapQuery": "Shoreline Kitchen Adina Darling Harbour Sydney"
+        },
+        {
+          "meal": "lunch",
+          "name": "Sydney Fish Market",
+          "category": "12/18 점심 A안 · 해산물",
+          "walk": "Glebe · L1 Wentworth Park 하차",
+          "price": "매장·중량별로 다름",
+          "hours": "매일 07:00–22:00 · 개별 점포 시간 상이",
+          "note": "피시앤칩스와 구운 해산물을 나눠 먹고, 숙소에서 요리할 날이면 새우나 생선을 조금만 포장. 안 가는 날은 해양박물관과 달링스퀘어 코스.",
+          "url": "https://www.sydneyfishmarket.com.au/plan-your-visit/",
+          "tags": [
+            "해산물",
+            "12/18 선택"
+          ],
+          "pick": true,
+          "mapQuery": "New Sydney Fish Market 1 Bridge Road Glebe NSW"
+        },
+        {
+          "meal": "lunch",
+          "name": "DOPA · Darling Square",
+          "category": "12/18 점심 B안 · 덮밥",
+          "walk": "해양박물관에서 도보 약 15분",
+          "price": "와규 런치 세트 A$26.50",
+          "hours": "금 11:30–22:00 · 런치 세트 16:00까지",
+          "note": "수산시장을 건너뛰면 해양박물관 뒤 들르기 편한 덮밥집. 와규덮밥 또는 가라아게 덮밥. 매장 식사와 포장 모두 가능.",
+          "url": "https://dopa.com.au/locations/darling-square/",
+          "tags": [
+            "해양박물관 대안",
+            "포장 가능"
+          ],
+          "pick": false,
+          "mapQuery": "Dopa Donburi Darling Square Haymarket NSW"
+        },
+        {
+          "meal": "lunch",
+          "name": "Milkbar · The Lookout Echo Point",
+          "category": "12/20 블루마운틴 · 간단 점심",
+          "walk": "에코포인트 전망대 바로 옆",
+          "price": "에그롤 A$18 · 치즈버거 A$25 · 일요일 10% 별도",
+          "hours": "일요일 09:00–17:00",
+          "note": "에코포인트를 볼 때 배가 고프면 들르기. 시닉월드 입장 시간과 겹치면 억지로 끼우지 않기.",
+          "url": "https://thelookoutechopoint.com.au/milkbar/",
+          "tags": [
+            "블루마운틴",
+            "시간 절약"
+          ],
+          "pick": false,
+          "mapQuery": "The Lookout Echo Point Milkbar Katoomba"
         },
         {
           "name": "Yakiniku Yokocho · Regent Place",
@@ -640,7 +693,11 @@
             "가족 저녁",
             "12/19 후보"
           ],
-          "url": "https://www.yakinikuyokocho.com.au/"
+          "url": "https://www.yakinikuyokocho.com.au/",
+          "meal": "dinner",
+          "pick": true,
+          "mapQuery": "Yakiniku Yokocho Regent Place Sydney",
+          "bookingUrl": "https://yakinikuyokochobooking.as.me/"
         },
         {
           "name": "Tajima Yakiniku",
@@ -653,7 +710,9 @@
             "와규",
             "저녁 대안"
           ],
-          "url": "https://tajimayakiniku.com.au/set-menus"
+          "url": "https://tajimayakiniku.com.au/set-menus",
+          "meal": "dinner",
+          "mapQuery": "Tajima Yakiniku 95 Bathurst Sydney"
         },
         {
           "name": "Meat District Co.",
@@ -667,35 +726,10 @@
             "가족 저녁",
             "아디나 근처"
           ],
-          "url": "https://meatdistrictco.com.au/mdc-food-menu/mdcs-a-la-carte-menu/"
-        },
-        {
-          "name": "Bungalow 8",
-          "category": "워터프런트 · 캐주얼 바&레스토랑",
-          "walk": "King Street Wharf 도보권",
-          "price": "약 A$30~55/인",
-          "hours": "일–월 12:00–23:00 · 화–수 12:00–24:00 · 목 12:00–01:00 · 금–토 12:00–03:00",
-          "note": "하버뷰 + 칵테일/맥주. 가족 저녁 후 한잔까지 이어가기 좋고 토요일 밤 분위기가 활기찬 편.",
-          "tags": [
-            "한잔",
-            "하버뷰",
-            "캐주얼"
-          ],
-          "url": "https://bungalow8sydney.com.au/eat-drink/"
-        },
-        {
-          "name": "Cargo Bar",
-          "category": "King Street Wharf · 펍/바",
-          "walk": "King Street Wharf 도보권",
-          "price": "약 A$25~45/인",
-          "hours": "일–수 11:00–23:00 · 목 11:00–24:00 · 금–토 11:00–03:00",
-          "note": "피자·버거·슈니첼 등 편한 메뉴와 맥주/칵테일. 주말 늦게는 파티 분위기가 강해질 수 있음.",
-          "tags": [
-            "가성비",
-            "맥주",
-            "늦게까지"
-          ],
-          "url": "https://cargobar.com.au/eat-drink/"
+          "url": "https://meatdistrictco.com.au/mdc-food-menu/mdcs-a-la-carte-menu/",
+          "meal": "dinner",
+          "mapQuery": "Meat District Co 11 Lime Street Sydney",
+          "bookingUrl": "https://meatdistrictco.com.au/make-a-booking-at-meat-district-co/"
         },
         {
           "name": "Nick’s Seafood Restaurant",
@@ -709,65 +743,247 @@
             "해산물",
             "와인"
           ],
-          "url": "https://www.nicksgroup.com.au/venue/nicks-seafood-restaurant/"
+          "url": "https://www.nicksgroup.com.au/venue/nicks-seafood-restaurant/",
+          "meal": "dinner",
+          "mapQuery": "Nick's Seafood Restaurant Cockle Bay Wharf Sydney"
+        },
+        {
+          "meal": "takeaway",
+          "name": "Bourke Street Bakery · Barangaroo",
+          "category": "빵·파이 포장",
+          "walk": "바랑가루 수변 · 아디나 도보권",
+          "price": "페이스트리 약 A$6–10 (예산)",
+          "hours": "매일 07:00–17:00",
+          "note": "크루아상, 소시지롤이나 파이를 사서 숙소에서 아침. 블루마운틴 가는 날엔 전날 빵을 사두면 편해요.",
+          "url": "https://www.bourkestreetbakery.com.au/location/barangaroo/",
+          "tags": [
+            "빵",
+            "일찍 출발하는 날"
+          ],
+          "pick": true,
+          "mapQuery": "Bourke Street Bakery Barangaroo"
+        },
+        {
+          "name": "Bungalow 8",
+          "category": "워터프런트 · 캐주얼 바&레스토랑",
+          "walk": "King Street Wharf 도보권",
+          "price": "약 A$30~55/인",
+          "hours": "일–월 12:00–23:00 · 화–수 12:00–24:00 · 목 12:00–01:00 · 금–토 12:00–03:00",
+          "note": "수변에서 가볍게 저녁이나 한잔. 금·토 늦은 시간은 활기찬 바 분위기라 가족 식사는 이른 시간이 편해요.",
+          "tags": [
+            "한잔",
+            "하버뷰",
+            "캐주얼"
+          ],
+          "url": "https://bungalow8sydney.com.au/eat-drink/",
+          "meal": "drinks",
+          "mapQuery": "Bungalow 8 King Street Wharf Sydney"
+        },
+        {
+          "name": "Cargo Bar",
+          "category": "King Street Wharf · 펍/바",
+          "walk": "King Street Wharf 도보권",
+          "price": "약 A$25~45/인",
+          "hours": "일–수 11:00–23:00 · 목 11:00–24:00 · 금–토 11:00–03:00",
+          "note": "버거·피자와 맥주. 가족 식사보다는 편하게 한잔하고 싶을 때 후보. 주말 늦게는 소란스러울 수 있어요.",
+          "tags": [
+            "가성비",
+            "맥주",
+            "늦게까지"
+          ],
+          "url": "https://cargobar.com.au/eat-drink/",
+          "meal": "drinks",
+          "mapQuery": "Cargo Bar King Street Wharf Sydney"
         }
-      ]
+      ],
+      "shortTitle": "아디나"
     },
     {
       "id": "taronga",
       "title": "Wildlife Retreat at Taronga",
-      "subtitle": "12/21~22 · 예약 완료",
-      "hotelNote": "Animal View Room 예약 완료. 저녁 Evening Walk도 3명 추가되어 있어, 이 날은 Retreat 내부에서 동선을 짧게 가져가는 게 가장 자연스러움.",
+      "subtitle": "12/21–22 · 동물원과 리트리트 안",
+      "hotelNote": "첫날 저녁은 Evening Walk 시간을 먼저 확인하고 잡기. 산책 시간이 빠듯하면 라운지, 시간 여유가 있으면 Me-Gal 단품.",
       "items": [
         {
-          "name": "Me-Gal Restaurant",
-          "category": "Taronga Retreat · 컨템퍼러리 호주식",
-          "walk": "Retreat 내부",
-          "price": "약 A$50~90/인 · Shared Feast A$110/인",
-          "hours": "저녁 매일 · 월–수 17:00–21:00 · 목–토 17:00–21:30 · 일 17:00–21:30 / 주말 점심 운영",
-          "note": "하버브리지·오페라하우스 뷰가 강점. 현재 메뉴 기준 메인 A$30~62, 키즈 메뉴 A$20~24. 이 날은 여기서 저녁 먹는 게 가장 자연스러움.",
+          "meal": "breakfast",
+          "name": "Me-Gal · 투숙객 조식",
+          "category": "12/22 아침 · 숙박 포함",
+          "walk": "리트리트 내부",
+          "price": "숙박에 포함",
+          "hours": "07:00–10:00 · 별도 예약 불필요",
+          "note": "체크아웃 전에 여유 있게. 따뜻한 음식과 차가운 메뉴, 커피를 항구 전망과 함께.",
+          "url": "https://www.taronga.org.au/sydney-zoo/accommodation/wildlife-retreat/experience",
+          "tags": [
+            "12/22 아침",
+            "이동 없음"
+          ],
+          "pick": true
+        },
+        {
+          "meal": "lunch",
+          "name": "Taronga Food Market",
+          "category": "동물원 안 · 가족 점심",
+          "walk": "관람 동선 중",
+          "price": "메뉴별로 다름",
+          "hours": "10:00–16:00",
+          "note": "피시앤칩스·버거·파스타처럼 고르기 쉬운 메뉴. 동물원 밖으로 나갈 필요가 없어요.",
+          "url": "https://www.taronga.org.au/sydney-zoo/plan/visitor-information/food-and-drink",
+          "tags": [
+            "아이와 점심",
+            "동물원 안"
+          ],
+          "pick": true,
+          "mapQuery": "Taronga Food Market and Cafe Taronga Zoo Sydney"
+        },
+        {
+          "meal": "takeaway",
+          "name": "Forage and Graze Café",
+          "category": "동물원 입구 · 가벼운 포장",
+          "walk": "메인 입구 쪽",
+          "price": "메뉴별로 다름",
+          "hours": "09:00–17:00",
+          "note": "이동일에는 샌드위치나 페이스트리와 커피. 푸드마켓까지 들어가기 전 간단히 먹기 좋아요.",
+          "url": "https://www.taronga.org.au/sydney-zoo/plan/visitor-information/food-and-drink",
+          "tags": [
+            "샌드위치",
+            "이동일"
+          ],
+          "pick": false,
+          "mapQuery": "Forage and Graze Cafe Taronga Zoo"
+        },
+        {
+          "meal": "dinner",
+          "name": "N’Gurra Lounge",
+          "category": "12/21 · 간편한 저녁 1순위",
+          "walk": "리트리트 로비 라운지",
+          "price": "공개 메뉴: 피자 A$25부터 · 키즈 A$20–22",
+          "hours": "피자 12:00–21:30 · 다른 메뉴 시간은 별도",
+          "note": "마르게리타나 치킨앤칩스. Evening Walk 전후에 짧게 먹기 좋고, 룸 밖 추가 이동도 없어요.",
+          "url": "https://www.taronga.org.au/siteassets/tzs/menus/tz_ngurra-lounge-menu_oct26_v2-1.pdf",
+          "tags": [
+            "시간 조절",
+            "키즈 메뉴"
+          ],
+          "pick": true
+        },
+        {
+          "meal": "dinner",
+          "name": "Me-Gal by Matt Stone",
+          "category": "12/21 · 전망 좋은 특별 저녁",
+          "walk": "리트리트 내부",
+          "price": "재오픈 후 단품·키즈 가격 확인",
+          "hours": "공식 12/17 재오픈 예정 · 12/21 좌석 미확인",
+          "note": "산책 시간을 확인한 뒤 저녁 단품을 고르는 옵션. 4인부터인 Shared Feast는 세 식구 후보에서 제외. 새 키즈 메뉴는 방문 전 확인.",
+          "url": "https://megal-mosman.com.au/menu/",
           "tags": [
             "하버뷰",
-            "키즈 메뉴",
-            "와인"
+            "미예약"
           ],
-          "url": "https://megal-mosman.com.au/menu/"
+          "pick": false,
+          "bookingUrl": "https://megal-mosman.com.au/reservations/"
         }
-      ]
+      ],
+      "shortTitle": "타룽가 리트리트"
     },
     {
       "id": "w-sydney",
       "title": "W Sydney",
-      "subtitle": "12/22~24 · Darling Harbour 후반 2박",
-      "hotelNote": "후반 2박은 W Sydney 확정. Darling Harbour에서 저녁과 한잔을 즐기고, 낮에는 Circular Quay·Opera House·The Rocks 쪽으로 이동하는 구성이 자연스러움.",
+      "subtitle": "12/22–24 · 달링하버 · 서큘러키",
+      "hotelNote": "12/23 아침은 Edition Roasters, 점심은 더 록스 시장, 저녁은 Ho Jiak이 편한 조합. 12/24는 이른 공항 이동이라 전날 빵이나 간식을 준비하는 편이 여유로워요.",
       "items": [
         {
-          "name": "BTWN",
-          "category": "W Sydney · 시그니처 레스토랑",
+          "meal": "breakfast",
+          "name": "Edition Roasters · Darling Square",
+          "category": "커피·브런치",
+          "walk": "W에서 도보 약 8–10분",
+          "price": "커피·브런치 약 A$25–40/인 (추정)",
+          "hours": "화·수 08:00–16:00",
+          "note": "싱글오리진 커피와 브런치. 12/23 숙소 밖에서 아침 먹고 출발할 때 추천.",
+          "url": "https://www.editiondining.com/",
+          "tags": [
+            "12/23 추천",
+            "커피"
+          ],
+          "pick": true,
+          "mapQuery": "Edition Roasters Darling Square Sydney"
+        },
+        {
+          "meal": "breakfast",
+          "name": "BTWN · 호텔 조식",
+          "category": "호텔에서 편한 아침",
+          "walk": "W Sydney 3층",
+          "price": "객실 포함 여부·현장가 확인",
+          "hours": "평일 06:30부터",
+          "note": "외출 없이 호텔에서 조식. 12/24는 공항 일찍 가는 날이라 여유 있게 먹기 어려워요.",
+          "url": "https://www.marriott.com/en-us/hotels/sydwh-w-sydney/dining/",
+          "tags": [
+            "호텔 내부",
+            "12/23 대안"
+          ],
+          "pick": false
+        },
+        {
+          "meal": "lunch",
+          "name": "The Rocks Markets · Christmas Edition",
+          "category": "12/23 · 시장 먹거리",
+          "walk": "더 록스 관광 동선",
+          "price": "점포별 상이",
+          "hours": "12/23 10:00–19:00",
+          "note": "여러 가게에서 먹고 싶은 걸 골라 점심. 시장을 보는 날 가장 자연스러운 동선이에요.",
+          "url": "https://www.therocks.com/whats-on/campaigns/the-rocks-december-markets",
+          "tags": [
+            "12/23 점심",
+            "예약 없음"
+          ],
+          "pick": true,
+          "mapQuery": "The Rocks Markets Sydney"
+        },
+        {
+          "meal": "lunch",
+          "name": "Four Frogs Crêperie · Circular Quay",
+          "category": "크레프·갈레트",
+          "walk": "서큘러키 역 맞은편 Gateway",
+          "price": "키즈 갈레트 A$7.50–8.50 · 성인 별도",
+          "hours": "점심 운영 · 12/21~ 연말 시간표 적용",
+          "note": "시장 인파를 피해서 앉아 먹고 싶을 때. 햄·치즈 갈레트와 디저트 크레프를 고르기 편해요.",
+          "url": "https://www.fourfrogs.com.au/french-restaurant-locations/four-frogs-creperie-circular-quay/",
+          "tags": [
+            "아이와 점심",
+            "서큘러키"
+          ],
+          "pick": false,
+          "mapQuery": "Four Frogs Creperie Circular Quay Sydney"
+        },
+        {
+          "meal": "dinner",
+          "name": "Ho Jiak · Haymarket",
+          "category": "말레이시아 가정식",
+          "walk": "W 도보 약 12–15분 · 차이나타운",
+          "price": "식사 약 A$30–55/인 (추정)",
+          "hours": "화·수 11:00–23:00",
+          "note": "맵지 않은 하이난 치킨라이스를 먼저, 어른은 락사나 차꿰이띠아우. 여러 접시 나눠 먹기 좋아요.",
+          "url": "https://www.hojiak.com.au/haymarket/",
+          "tags": [
+            "12/22~23 후보",
+            "나눠 먹기"
+          ],
+          "pick": true,
+          "mapQuery": "Ho Jiak Haymarket 92 Hay Street"
+        },
+        {
+          "name": "BTWN · 호텔 저녁",
+          "category": "12/22–23 · 호텔 안에서 저녁",
           "walk": "호텔 내부",
-          "price": "약 A$60~120+/인",
-          "hours": "운영시간은 예약 전 공식 페이지 재확인 권장",
-          "note": "W Sydney의 메인 다이닝. 후반 일정 중 호텔에서 한 번 편하게 저녁 먹기 좋은 선택.",
+          "price": "1인 약 A$60–120+ (예산)",
+          "hours": "화·수 저녁 18:00–21:30",
+          "note": "타룽가에서 옮겨온 날 멀리 나가기 싫으면 가장 편한 선택. 당일 메뉴와 좌석은 호텔 공식 페이지 확인.",
           "tags": [
             "호텔 내부",
             "모던 호주식",
             "저녁"
           ],
-          "url": "https://www.marriott.com/en-us/hotels/sydwh-w-sydney/dining/"
-        },
-        {
-          "name": "29/30",
-          "category": "W Sydney · 루프톱 바",
-          "walk": "호텔 내부",
-          "price": "칵테일 중심 약 A$25~50+/인",
-          "hours": "운영시간은 공식 페이지 재확인 권장",
-          "note": "Darling Harbour 전망으로 한잔하기 좋은 W Sydney 루프톱 바. 가족 일정 후 부부가 잠깐 한잔할 때 후보.",
-          "tags": [
-            "루프톱",
-            "칵테일",
-            "하버뷰"
-          ],
-          "url": "https://www.marriott.com/en-us/hotels/sydwh-w-sydney/dining/"
+          "url": "https://www.marriott.com/en-us/hotels/sydwh-w-sydney/dining/",
+          "meal": "dinner"
         },
         {
           "name": "Nick’s Seafood Restaurant",
@@ -775,13 +991,46 @@
           "walk": "도보권",
           "price": "약 A$70~120+/인",
           "hours": "월–토 11:30–15:00 / 17:00–22:00 · 일 11:30–22:00",
-          "note": "W Sydney에서 가까운 Cockle Bay 해산물 레스토랑. 마지막 이틀 특별 저녁 후보.",
+          "note": "Cockle Bay 물가에서 특별 저녁을 먹고 싶을 때. 해산물 가격이 높아 간단히 먹는 날보다 마지막 저녁 후보.",
           "tags": [
             "해산물",
             "와인",
             "워터프런트"
           ],
-          "url": "https://www.nicksgroup.com.au/venue/nicks-seafood-restaurant/"
+          "url": "https://www.nicksgroup.com.au/venue/nicks-seafood-restaurant/",
+          "meal": "dinner",
+          "mapQuery": "Nick's Seafood Restaurant Cockle Bay Wharf Sydney"
+        },
+        {
+          "meal": "takeaway",
+          "name": "DOPA · Darling Quarter",
+          "category": "덮밥 포장 · 호텔 근처",
+          "walk": "W에서 도보 약 5–8분",
+          "price": "덮밥 약 A$20–30/인 (예산)",
+          "hours": "지점 운영시간 확인",
+          "note": "짐 풀고 쉬고 싶은 날 가라아게·소고기 덮밥을 포장해 호텔로. Darling Square점과 다른 지점이에요.",
+          "url": "https://darlingquarter.com/eat-drink/dopa/",
+          "tags": [
+            "포장",
+            "이동일"
+          ],
+          "pick": true,
+          "mapQuery": "DOPA Darling Quarter Sydney"
+        },
+        {
+          "meal": "drinks",
+          "name": "WET Deck · Sun Chasers",
+          "category": "W Sydney 여름 루프톱",
+          "walk": "호텔 29층 · 30층은 별도",
+          "price": "음식·음료 별도 · 비투숙객 입장 별도",
+          "hours": "화·수 가족 수영 19:00까지 · 19:30부터 성인 전용",
+          "note": "투숙 중 가족은 오후에 수영과 전망, 이후 성인 전용 운영. 30층 제한 운영은 화–토 17:00–22:00. 기존 29/30 바는 여름 프로그램으로 대체.",
+          "url": "https://www.twentyninethirty.com.au/",
+          "tags": [
+            "호텔 루프톱",
+            "시즌 운영"
+          ],
+          "pick": true
         },
         {
           "name": "Bungalow 8",
@@ -795,9 +1044,12 @@
             "맥주",
             "한잔"
           ],
-          "url": "https://bungalow8sydney.com.au/eat-drink/"
+          "url": "https://bungalow8sydney.com.au/eat-drink/",
+          "meal": "drinks",
+          "mapQuery": "Bungalow 8 King Street Wharf Sydney"
         }
-      ]
+      ],
+      "shortTitle": "W 시드니"
     }
   ],
   "residenceCandidates": [
