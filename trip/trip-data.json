@@ -971,6 +971,24 @@
           "mapQuery": "Ho Jiak Haymarket 92 Hay Street"
         },
         {
+          "meal": "dinner",
+          "name": "The Charles Brasserie & Bar",
+          "category": "특별한 한 끼 · Good Food Guide 2027 1 Hat",
+          "walk": "CBD 66 King St · W·아디나 모두 도보권",
+          "price": "평일 코스 A$69/인 · 3명 모두 주문 시 A$207",
+          "hours": "월–금 코스 12:00–13:00 또는 17:00–18:00",
+          "note": "12/22~23 이른 저녁이나 12/23 점심 대안. 사워도우, 스테이크 또는 송어, 허니케이크. 호주 현지 가이드 1 Hat이며 미슐랭 스타는 아님. 연말 좌석·어린이 별도 메뉴 미확인.",
+          "tags": [
+            "1 Hat",
+            "특별한 한 끼",
+            "미예약"
+          ],
+          "pick": true,
+          "url": "https://thecharles.sydney/2026/03/27/brasserie-prix-fixe-menu/",
+          "mapQuery": "The Charles Brasserie and Bar 66 King Street Sydney",
+          "bookingUrl": "https://www.sevenrooms.com/experiences/thecharlesgrandbrasserie/prix-fixe-4835474934218752"
+        },
+        {
           "name": "BTWN · 호텔 저녁",
           "category": "12/22–23 · 호텔 안에서 저녁",
           "walk": "호텔 내부",
