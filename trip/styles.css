@@ -51,3 +51,23 @@ button,input,textarea{font:inherit}.hero{background:linear-gradient(135deg,#0d25
 
 .summary-day.fireworks:before{background:#e34d73}
 .summary-day.fireworks .summary-stay em{color:#9b234a;background:#ffe8f0}
+
+/* Dining guide */
+.restaurant-group,.food-category{scroll-margin-top:92px;min-width:0}
+.restaurant-group{gap:18px;margin-bottom:8px}
+.restaurant-group-head{background:#f4f8fe;border:1px solid var(--line);padding:18px;border-radius:20px}
+.food-stay-note{margin:8px 0 12px;color:var(--muted);font-size:14px;line-height:1.55}
+.food-nav{display:flex;flex-wrap:wrap;gap:7px}
+.food-nav button{border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font-size:13px;font-weight:750;min-height:42px;padding:7px 12px;cursor:pointer}
+.food-nav-primary button{background:var(--navy);border-color:var(--navy);color:#fff}
+.food-nav button:focus-visible,.food-links a:focus-visible{outline:2px solid #0d6975;outline-offset:2px}
+.food-category h4{margin:0 0 9px;font-size:17px;color:var(--navy);padding-left:10px;border-left:3px solid #7cbfba}
+.restaurant-card{min-width:0}
+.restaurant-card h5{font-size:20px;margin:13px 0;line-height:1.25;overflow-wrap:anywhere}
+.restaurant-card-top strong{flex-shrink:0;max-width:54%;overflow-wrap:anywhere}
+.restaurant-pick{border-color:#b3ded9}
+.food-pick-label{display:inline-block;margin-left:8px;vertical-align:middle;font-size:11px;color:#0d6975;background:#e5f4f2;padding:4px 7px;border-radius:999px}
+.food-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.food-links .link-button,.food-link-secondary{margin:0;font-size:13px;min-height:40px;padding:9px 12px;display:inline-flex;align-items:center}
+.food-link-secondary{border:1px solid var(--line);border-radius:12px;color:var(--navy);font-weight:700;text-decoration:none}
+@media(max-width:760px){.restaurant-group-head{padding:14px}.restaurant-card{padding:15px}.restaurant-group,.food-category{scroll-margin-top:82px}}
