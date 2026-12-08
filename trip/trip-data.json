@@ -129,7 +129,7 @@
     },
     {
       "date": "2026-12-19",
-      "dayTitle": "Bondi Beach · Darling Harbour 불꽃놀이",
+      "dayTitle": "본다이 또는 시내 수영 · Darling Harbour 불꽃놀이",
       "items": [
         {
           "time": "아침",
@@ -138,8 +138,8 @@
         },
         {
           "time": "오전~오후",
-          "title": "Bondi Beach",
-          "detail": "Bondi Beach 중심 일정 · 해변 산책/식사"
+          "title": "수영 후보: 본다이 / 앤드루 보이 찰턴",
+          "detail": "본다이: Icebergs 수영 또는 해변 산책 · UberX 편도 약 A$25–35. 시내 대안: Andrew (Boy) Charlton Pool, 야외 50m 풀 · UberX 편도 약 A$12–20. 두 요금 모두 계획용 추정."
         },
         {
           "time": "저녁",
@@ -344,10 +344,18 @@
     {
       "category": "토요일",
       "name": "Bondi Beach",
-      "recommendation": "12/19 예정",
-      "detail": "낮에는 Bondi Beach, 저녁엔 달링하버 복귀 후 21:00 불꽃놀이.",
-      "price": "교통/식비 별도",
+      "recommendation": "12/19 후보",
+      "detail": "Icebergs 수영 또는 해변 산책과 식사. 시내 수영장과 당일 선택. 저녁은 달링하버에서 21:00 불꽃놀이.",
+      "price": "UberX 편도 약 A$25–35 (추정)",
       "url": "https://www.google.com/maps/search/?api=1&query=Bondi+Beach"
+    },
+    {
+      "category": "토요일",
+      "name": "Andrew (Boy) Charlton Pool",
+      "recommendation": "12/19 시내 대안",
+      "detail": "아디나에서 차로 약 10–15분(배차 제외). 항구 전망의 야외 50m 풀과 1m 깊이의 20m 풀. 오전에 수영하고 보타닉가든 산책을 곁들이기 좋음.",
+      "price": "UberX 편도 약 A$12–20 (추정), 입장료 별도",
+      "url": "https://www.cityofsydney.nsw.gov.au/pools/andrew-boy-charlton-pool"
     },
     {
       "category": "레지던스 식사",
@@ -400,7 +408,7 @@
   ],
   "checklist": [
     "Adina Darling Harbour 예약 완료",
-    "12/19 Bondi Beach 이동 동선 정리",
+    "12/19 본다이 / 앤드루 보이 찰턴 중 당일 선택",
     "12/19 21:00 Darling Harbour 불꽃놀이 위치 확정",
     "12/20 Blue Mountains 기차 일정 확정",
     "Wildlife Retreat at Taronga 예약 완료 · Animal View Room · A$943.00",
@@ -487,7 +495,7 @@
       "stay": "Adina Darling Harbour",
       "stayStatus": "예약 완료",
       "events": [
-        "Bondi Beach",
+        "수영 후보: 본다이 / 앤드루 보이 찰턴",
         "21:00 Darling Harbour 불꽃놀이"
       ],
       "type": "fireworks"
