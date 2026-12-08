@@ -179,8 +179,8 @@
         },
         {
           "time": "저녁",
-          "title": "숙소에서 스테이크 구워 먹기",
-          "detail": "마트/정육 코너에서 고기와 곁들임을 사서 레지던스 주방에서 저녁"
+          "title": "스테이크 저녁: 숙소 조리 또는 Meat District Co.",
+          "detail": "숙소에서 구워 먹는 계획은 유지. 블루마운틴에서 돌아와 장보기나 요리가 번거로우면 아디나에서 도보 약 5분인 King Street Wharf의 Meat District Co. 선택. 일요일 10% 할증 포함 3인 약 A$135–170(성인 스테이크 2개·키즈 메뉴 1개, 성인 음료 제외)."
         }
       ]
     },
@@ -390,6 +390,14 @@
       "url": "https://www.google.com/maps/search/?api=1&query=Woolworths+near+Darling+Harbour"
     },
     {
+      "category": "12/20 저녁 대안",
+      "name": "Meat District Co.",
+      "recommendation": "숙소 조리 대신 외식 · 미예약",
+      "detail": "블루마운틴에서 귀환 후, King Street Wharf에서 스테이크. 아디나 도보 약 5분. 성인 2명 스테이크 및 키즈 1개 기준.",
+      "price": "3인 A$135–170 (일요일 10% 포함, 성인 음료 제외)",
+      "url": "https://meatdistrictco.com.au/mdc-food-menu/mdcs-a-la-carte-menu/"
+    },
+    {
       "category": "일요일",
       "name": "Blue Mountains 기차 당일치기",
       "recommendation": "12/20 예정",
@@ -527,7 +535,7 @@
       "events": [
         "Blue Mountains 기차 당일치기",
         "저녁 Adina 복귀",
-        "숙소에서 스테이크"
+        "스테이크: 숙소 또는 Meat District Co."
       ],
       "type": "tour"
     },
@@ -638,14 +646,28 @@
           "name": "Tajima Yakiniku",
           "category": "12/19 저녁 대안 · 프리미엄 와규",
           "walk": "타운홀 근처 · 95 Bathurst St",
-          "price": "와규 공유 세트 A$179 (추가 주문 별도)",
+          "price": "3인 예산 약 A$200–250 (주류 제외, 추정)",
           "hours": "토요일 저녁 영업",
-          "note": "고기에 조금 더 쓰고 싶을 때. 프리미엄 와규 모둠과 밥을 함께 주문하는 대안.",
+          "note": "공식 세트 목록의 와규 공유 세트 A$179는 인당 가격이 아님. 별도 행사 안내에는 A$195·월~목 한정 표기가 있어 토요일 제공 및 가격은 미확인.",
           "tags": [
             "와규",
             "저녁 대안"
           ],
           "url": "https://tajimayakiniku.com.au/set-menus"
+        },
+        {
+          "name": "Meat District Co.",
+          "category": "12/20 저녁 대안 · 호주식 스테이크",
+          "walk": "아디나 도보 약 5분 · King Street Wharf",
+          "price": "스테이크 A$51–67 · 키즈 A$20 · 일요일 10% 별도",
+          "hours": "일요일 10:00–22:00",
+          "note": "250g 설로인 A$51, 350g 뼈 붙은 립아이 A$67. 성인 스테이크 2개 + 키즈 메뉴 1개는 일요일 할증 포함 약 A$135–170(성인 음료 제외). 드라이에이징 메뉴는 별도.",
+          "tags": [
+            "스테이크",
+            "가족 저녁",
+            "아디나 근처"
+          ],
+          "url": "https://meatdistrictco.com.au/mdc-food-menu/mdcs-a-la-carte-menu/"
         },
         {
           "name": "Bungalow 8",
