@@ -7,7 +7,7 @@ const koDate = (d) => new Intl.DateTimeFormat('ko-KR', {
 const SUPABASE_URL = 'https://gftydfeqpuavajjzaeun.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_35lefXRrUU4MFrAATfghjQ_2EPkUgGy';
 const TRIP_ID = 'sydney-2026';
-const DATA_VERSION = '20261205-1';
+const DATA_VERSION = '20261208-food-1';
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
 fetch(`trip-data.json?v=${DATA_VERSION}`, { cache: 'no-store' })
@@ -112,28 +112,58 @@ function lodgingCard(x) {
 function renderRestaurantGroups(groups) {
   const root = $('#restaurantGroups');
   if (!root) return;
-  root.innerHTML = groups.map((group) => `
-    <section class="restaurant-group">
+  const categories = [
+    ['breakfast', '아침·브런치'], ['lunch', '점심·관광 동선'],
+    ['dinner', '가족 저녁'], ['takeaway', '포장·간식'], ['drinks', '전망·한잔']
+  ];
+  const ids = groups.map((_, i) => `food-stay-${i + 1}`);
+  const button = (id, label) => `<button type="button" data-food-jump="${id}">${escapeHtml(label)}</button>`;
+  const safeLink = (url, label, cls = 'link-button') => typeof url === 'string' && /^https:\/\//i.test(url)
+    ? `<a class="${cls}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>` : '';
+  const renderCard = (x) => {
+    const mapUrl = x.mapQuery ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.mapQuery)}` : '';
+    return `<article class="restaurant-card${x.pick ? ' restaurant-pick' : ''}">
+      <div class="restaurant-card-top"><span>${escapeHtml(x.category || '')}</span>${x.walk ? `<strong>${escapeHtml(x.walk)}</strong>` : ''}</div>
+      <h5>${escapeHtml(x.name)}${x.pick ? '<span class="food-pick-label">추천</span>' : ''}</h5>
+      <div class="restaurant-meta">
+        <div><span>가격</span><b>${escapeHtml(x.price || '메뉴 참고')}</b></div>
+        <div><span>시간</span><b>${escapeHtml(x.hours || '공식 안내 참고')}</b></div>
+      </div>
+      <p>${escapeHtml(x.note || '')}</p>
+      <div class="restaurant-tags">${(x.tags || []).map(t => `<span>${escapeHtml(t)}</span>`).join('')}</div>
+      <div class="food-links">${safeLink(x.url, '메뉴·상세 ↗')}${safeLink(mapUrl, '지도 ↗', 'food-link-secondary')}${safeLink(x.bookingUrl, '예약 페이지 ↗', 'food-link-secondary')}</div>
+    </article>`;
+  };
+  root.innerHTML = `<nav class="food-nav food-nav-primary" aria-label="숙소별 맛집 바로가기">
+    ${groups.map((g, i) => button(ids[i], g.shortTitle || g.title)).join('')}
+  </nav>` + groups.map((group, i) => {
+    const entries = group.items || [];
+    const rows = categories.map(([key, label]) => [key, label, entries.filter(x => x.meal === key)]);
+    rows.push(['other', '기타', entries.filter(x => !categories.some(([key]) => key === x.meal))]);
+    const sections = rows.filter(([, , items]) => items.length > 0);
+    const id = ids[i];
+    return `<section class="restaurant-group" id="${id}" tabindex="-1" aria-labelledby="${id}-title">
       <div class="restaurant-group-head">
-        <div><span>${escapeHtml(group.subtitle || '')}</span><h3>${escapeHtml(group.title)}</h3></div>
+        <div><span>${escapeHtml(group.subtitle || '')}</span><h3 id="${id}-title">${escapeHtml(group.title)}</h3></div>
+        ${group.hotelNote ? `<p class="food-stay-note">${escapeHtml(group.hotelNote)}</p>` : ''}
+        <nav class="food-nav" aria-label="${escapeHtml(group.shortTitle || group.title)} 식사별 바로가기">
+          ${sections.map(([key, label]) => button(`${id}-${key}`, label)).join('')}
+        </nav>
       </div>
-      <div class="restaurant-grid">
-        ${(group.items || []).map((x) => `
-          <article class="restaurant-card">
-            <div class="restaurant-card-top"><span>${escapeHtml(x.category)}</span><strong>${escapeHtml(x.walk)}</strong></div>
-            <h4>${escapeHtml(x.name)}</h4>
-            <div class="restaurant-meta">
-              <div><span>가격대</span><b>${escapeHtml(x.price)}</b></div>
-              <div><span>영업시간</span><b>${escapeHtml(x.hours)}</b></div>
-            </div>
-            <p>${escapeHtml(x.note)}</p>
-            <div class="restaurant-tags">${(x.tags || []).map(t=>`<span>${escapeHtml(t)}</span>`).join('')}</div>
-            <a class="link-button" href="${x.url}" target="_blank" rel="noopener noreferrer">상세/메뉴 보기 ↗</a>
-          </article>
-        `).join('')}
-      </div>
-    </section>
-  `).join('');
+      ${sections.map(([key, label, items]) => `
+        <section class="food-category" id="${id}-${key}" tabindex="-1" aria-labelledby="${id}-${key}-title">
+          <h4 id="${id}-${key}-title">${escapeHtml(label)}</h4>
+          <div class="restaurant-grid">${items.map(renderCard).join('')}</div>
+        </section>`).join('')}
+    </section>`;
+  }).join('');
+  root.querySelectorAll('[data-food-jump]').forEach((btn) => btn.addEventListener('click', () => {
+    const target = document.getElementById(btn.dataset.foodJump);
+    if (target) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start' });
+    }
+  }));
 }
 
 function candidateCard(x) {
@@ -159,6 +189,8 @@ $$('.tab').forEach((btn) => btn.addEventListener('click', () => {
   btn.classList.add('active');
   $(`#${btn.dataset.target}`).classList.add('active');
 }));
+
+if (window.location.hash === '#restaurants') $('.tab[data-target="restaurants"]')?.click();
 
 async function initChecklist(defaultItems) {
   const status = $('#checkStatus');
