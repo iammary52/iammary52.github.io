@@ -142,9 +142,9 @@
           "detail": "본다이: Icebergs 수영 또는 해변 산책 · UberX 편도 약 A$25–35. 시내 대안: Andrew (Boy) Charlton Pool, 야외 50m 풀 · UberX 편도 약 A$12–20. 두 요금 모두 계획용 추정."
         },
         {
-          "time": "저녁",
-          "title": "달링하버 복귀",
-          "detail": "Cockle Bay 주변 저녁"
+          "time": "17:30 후보",
+          "title": "야키니쿠 요코초 저녁",
+          "detail": "Regent Place의 일본식 테이블 구이. 와규 갈비와 밥을 시켜 나눠 먹기. 타지마는 와규 대안, 가까운 곳에서 먹고 싶으면 Cockle Bay도 선택 가능. 저녁 후 달링하버로 복귀."
         },
         {
           "time": "21:00",
@@ -358,6 +358,14 @@
       "url": "https://www.cityofsydney.nsw.gov.au/pools/andrew-boy-charlton-pool"
     },
     {
+      "category": "12/19 저녁 후보",
+      "name": "Yakiniku Yokocho · Regent Place",
+      "recommendation": "17:30 후보 · 미예약",
+      "detail": "아디나 도보 약 15분. 와규 갈비와 밥을 단품으로 나눠 먹고, 달링하버로 돌아와 21:00 불꽃놀이. 타지마는 프리미엄 와규 대안.",
+      "price": "3인 약 A$120–160 (주류 제외, 추정)",
+      "url": "https://yakinikuyokochobooking.as.me/"
+    },
+    {
       "category": "레지던스 식사",
       "name": "Sydney Fish Market 장보기",
       "recommendation": "12/18 점심 A안",
@@ -505,6 +513,7 @@
       "stayStatus": "예약 완료",
       "events": [
         "수영 후보: 본다이 / 앤드루 보이 찰턴",
+        "17:30 야키니쿠 요코초 저녁 후보",
         "21:00 Darling Harbour 불꽃놀이"
       ],
       "type": "fireworks"
@@ -610,6 +619,33 @@
             "가벼운 식사"
           ],
           "url": "https://adinahotels.com/en/apartments/sydney-darling-harbour/dining/"
+        },
+        {
+          "name": "Yakiniku Yokocho · Regent Place",
+          "category": "12/19 저녁 추천 · 일본식 야키니쿠",
+          "walk": "아디나 도보 약 15분 · W 시드니 약 10분",
+          "price": "3인 약 A$120–160 (주류 제외, 추정)",
+          "hours": "토요일 저녁 17:00–22:30",
+          "note": "501 George St, Regent Place Level 9. 테이블에서 직접 굽는 단품 주문. 와규 갈비와 밥 추천. 17:30은 일정 후보이며 예약되지 않음.",
+          "tags": [
+            "야키니쿠",
+            "가족 저녁",
+            "12/19 후보"
+          ],
+          "url": "https://www.yakinikuyokocho.com.au/"
+        },
+        {
+          "name": "Tajima Yakiniku",
+          "category": "12/19 저녁 대안 · 프리미엄 와규",
+          "walk": "타운홀 근처 · 95 Bathurst St",
+          "price": "와규 공유 세트 A$179 (추가 주문 별도)",
+          "hours": "토요일 저녁 영업",
+          "note": "고기에 조금 더 쓰고 싶을 때. 프리미엄 와규 모둠과 밥을 함께 주문하는 대안.",
+          "tags": [
+            "와규",
+            "저녁 대안"
+          ],
+          "url": "https://tajimayakiniku.com.au/set-menus"
         },
         {
           "name": "Bungalow 8",
