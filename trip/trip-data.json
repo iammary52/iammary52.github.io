@@ -241,6 +241,11 @@
       "dayTitle": "W Sydney · 마지막 전일",
       "items": [
         {
+          "time": "아침 후보",
+          "title": "Brew Cafe · 더 록스",
+          "detail": "써큘러키역에서 도보 약 5–7분. 그리스식 아침과 플랫화이트를 먹고 10시 더 록스 마켓으로. 연말 특별 영업시간 미확인."
+        },
+        {
           "time": "낮",
           "title": "The Rocks·Circular Quay 자유일정",
           "detail": "오페라하우스 주변 재방문·쇼핑·산책"
@@ -889,7 +894,7 @@
       "id": "w-sydney",
       "title": "W Sydney",
       "subtitle": "12/22–24 · 달링하버 · 서큘러키",
-      "hotelNote": "12/23 아침은 Edition Roasters, 점심은 더 록스 시장, 저녁은 Ho Jiak이 편한 조합. 12/24는 이른 공항 이동이라 전날 빵이나 간식을 준비하는 편이 여유로워요.",
+      "hotelNote": "12/23 아침은 숙소 근처 Edition Roasters, 더 록스 마켓에 바로 갈 땐 Brew Cafe. 점심은 더 록스 시장, 저녁은 Ho Jiak이 편한 조합. 12/24는 이른 공항 이동이라 전날 빵이나 간식을 준비하는 편이 여유로워요.",
       "items": [
         {
           "meal": "breakfast",
@@ -906,6 +911,22 @@
           ],
           "pick": true,
           "mapQuery": "Edition Roasters Darling Square Sydney"
+        },
+        {
+          "meal": "breakfast",
+          "name": "Brew Cafe · The Rocks",
+          "category": "그리스식 아침·커피",
+          "walk": "써큘러키역에서 도보 약 5–7분",
+          "price": "그리스식 아침 A$21 · 플랫화이트 A$5 (공개 주문가)",
+          "hours": "평일 07:00–16:00 · 연말 시간 미확인",
+          "note": "121–127 Harrington St. 할루미·수란·피타가 나오는 그리스식 아침 추천. 12/23 더 록스 마켓에 가기 전 들르기 좋아요.",
+          "url": "https://www.brewcafe.com.au/",
+          "tags": [
+            "12/23 아침 후보",
+            "더 록스"
+          ],
+          "pick": false,
+          "mapQuery": "Brew Cafe 121-127 Harrington Street The Rocks NSW"
         },
         {
           "meal": "breakfast",
