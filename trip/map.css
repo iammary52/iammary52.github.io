@@ -14,7 +14,7 @@ nav{margin-left:auto;padding:3px;background:#edf3f4;border-radius:14px}
 nav button{min-height:38px;font-size:14px;border-radius:11px;padding:0 clamp(9px,2.65vw,17px);color:#506d78;white-space:nowrap}
 [aria-pressed=true]{color:white;background:var(--teal)}
 main{position:relative;flex:1;min-height:0;overflow:hidden;background:#cee4e8}
-#map{position:absolute;inset:0;font:inherit}
+#map{position:absolute;inset:0;font:inherit;isolation:isolate}
 #choices{position:absolute;top:14px;left:0;right:0;gap:7px;padding:0 14px 12px;overflow-x:auto;scrollbar-width:none;pointer-events:none}
 #choices::-webkit-scrollbar,.stops::-webkit-scrollbar{display:none}
 #choices button,#tools button{pointer-events:auto;flex-shrink:0;background:white;box-shadow:var(--shadow);font-size:14px;min-width:60px;border-radius:15px;min-height:44px;padding:6px 12px;white-space:nowrap}
@@ -95,3 +95,32 @@ h2{margin:3px 0 0;font-size:20px;line-height:1.3;letter-spacing:-.05em;overflow-
   .actions{padding-inline:10px}.actions a{font-size:13px}.actions button{flex-basis:37px}
 }
 @media(max-height:490px){#tools{display:flex;bottom:32px}#choices button[data-day]{padding-block:3px}}
+
+/* Grocery and bottle shop filters */
+@media(max-width:459px){
+  h1 span{display:none}
+  nav button{padding-inline:clamp(6px,2.2vw,10px)}
+}
+@media(max-width:359px){
+  h1{font-size:14px}
+  nav button{padding-inline:5px}
+}
+#choices [data-shop]{display:flex;align-items:center;justify-content:center;gap:5px}
+#choices [data-shop] svg{width:19px;height:19px}
+.market .badge,.badge.market,#choices [data-shop=market][aria-pressed=true]{background:#08724f}
+.liquor .badge,.badge.liquor,#choices [data-shop=liquor][aria-pressed=true]{background:#913961}
+#choices [data-shop=market][aria-pressed=false] svg{color:#08724f}
+#choices [data-shop=liquor][aria-pressed=false] svg{color:#913961}
+.stop-title small .shop-distance{display:inline}
+.detail .shop-distance{color:var(--teal);font-weight:700}
+
+/* The blue dot stays separate from numbered stops and storefronts. */
+#tools{justify-items:end;pointer-events:none}
+#tools #locate{width:auto;border-radius:24px;gap:5px;background:#145cce;color:white}
+#tools #locate:disabled{opacity:1;background:#526b8d}
+#tools #locate svg{width:19px;height:19px}
+#stop-location{position:absolute;bottom:48px;left:max(10px,env(safe-area-inset-left));min-height:42px;padding:0 13px;color:#164884;background:white;box-shadow:var(--shadow);border-radius:22px;font-size:13px}
+#stop-location span{font-weight:500;margin-right:5px}
+.my-position{pointer-events:none;z-index:4;width:20px;height:20px;background:#136bff;border:3px solid white;border-radius:50%;box-shadow:0 0 0 11px #116cff30,0 2px 6px #15437566}
+.my-position:after{content:'내 위치';position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:750;white-space:nowrap;background:#145cce;border-radius:9px;padding:3px 7px;color:white;box-shadow:var(--shadow)}
+@media(max-height:490px){#stop-location{bottom:auto;top:69px}}

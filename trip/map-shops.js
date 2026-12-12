@@ -1,0 +1,45 @@
+// Approximate store or shopping centre positions © OpenStreetMap contributors,
+// https://www.openstreetmap.org/copyright. Branch pages provide addresses and hours.
+function shop(kind, label, name, coords, address, note, url) {
+  return {id:name, kind, label, name, coords, address, note, url,
+    category:kind==='market' ? '마트' : '주류샵', query:name + ', ' + address + ', NSW Australia'};
+}
+
+export const shops = [
+  shop('market', '울워스 바랑가루', 'Woolworths Metro Barangaroo', [151.20265,-33.86532],
+    '20/300 Barangaroo Ave, Barangaroo', '와일드 세이지와 같은 블록이에요. 아침 식사 후 장보기 좋아요.',
+    'https://www.barangaroo.com/shop/woolworths-metro'),
+  shop('market', '콜스 요크 스트리트', 'Coles Local Sydney CBD York Street', [151.20656,-33.87042],
+    '68 York St, Sydney', '달링하버에서 시내 쇼핑가로 가는 길에 들르기 좋아요.',
+    'https://www.coles.com.au/find-stores/coles-local/nsw/local-sydney-cbd-york-street-7689'),
+  shop('market', '울워스 타운홀', 'Woolworths Town Hall', [151.20738,-33.87335],
+    'Corner of Park St & George St, Sydney', '타운홀역 옆 마트예요. W 시드니에서 시내로 나갈 때 들러 보세요.',
+    'https://contact.woolworths.com.au/storelocator/service/storefinder/supermarkets/suburb/sydney/state/NSW'),
+  shop('market', '콜스 피어몬트', 'Coles Pyrmont', [151.19637,-33.86949],
+    '50–72 Union St, Pyrmont', '피어몬트 다리 건너 해양박물관을 들르는 날에 편리해요.',
+    'https://www.coles.com.au/find-stores/coles/nsw/pyrmont-728'),
+  shop('market', '타이키 IGA', 'Thai Kee IGA', [151.20312,-33.87963],
+    'Market City, 9–13 Hay St, Haymarket', '아시아 식재료를 찾기 좋은 마트예요. 레드보틀 차이나타운이 바로 옆에 있어요.',
+    'https://www.marketcity.com.au/centre-information/'),
+  shop('market', 'IGA 키 쿼터', 'IGA Quay Quarters Plus Liquor', [151.21169,-33.86261],
+    'Shop R2007–2009, 50 Bridge St, Sydney', '서큘러 키 남쪽 키 쿼터 안에 있어요. 주류도 취급해요.',
+    'https://www.iga.com.au/stores/iga-quay-quarters-plus-liquor/'),
+  shop('liquor', '업타운 코리아 셀러스', 'Uptown Korea Cellars', [151.20222,-33.86706],
+    '9 Erskine St, Sydney', '아디나에서 킹 스트리트 워프를 따라 북쪽으로 가면 있어요.',
+    'https://kingstreetwharf.com/listing/uptown-korea-cellars/'),
+  shop('liquor', '더 셀러 바랑가루', 'The Cellar Barangaroo', [151.20266,-33.86497],
+    '300 Barangaroo Ave, Barangaroo', '울워스 메트로 바랑가루 근처의 댄 머피스 매장이에요.',
+    'https://www.danmurphys.com.au/stores/NSW-Barangaroo-Cellar-1260'),
+  shop('liquor', '레드보틀 타운홀', 'Red Bottle Town Hall', [151.20695,-33.87465],
+    'Shop 27, Lower Ground, 580 George St, Sydney', '타운홀역 3번 출구 쪽 파빌리온 플라자 지하에 있어요.',
+    'https://redbottle.com.au/store-locations/sydney-town-hall/'),
+  shop('liquor', '레드보틀 차이나타운', 'Red Bottle Chinatown', [151.20339,-33.87955],
+    'Market City, 9–13 Hay St, Haymarket', '마켓 시티 안 타이키 IGA 옆이라 한 번에 장보기 좋아요.',
+    'https://redbottle.com.au/store-locations/sydney-chinatown/'),
+  shop('liquor', '레드보틀 서큘러 키', 'Red Bottle Circular Quay', [151.2092,-33.86284],
+    '42 Pitt St, Sydney', '서큘러 키에서 피트 스트리트를 따라 남쪽으로 내려오면 있어요.',
+    'https://redbottle.com.au/store-locations/sydney-circular-quay/'),
+  shop('liquor', '배럴하우스 셀러스', 'Barrelhouse Cellars', [151.20886,-33.85866],
+    '73 George St, The Rocks', '더 록스 마켓과 가까워 산책 중에 들르기 좋아요.',
+    'https://www.therocks.com/eat-drink/barrelhouse-cellars')
+];
