@@ -34,6 +34,7 @@ function render(data) {
     <article class="day-card">
       <div class="day-head"><strong>DAY ${i + 1} · ${escapeHtml(d.dayTitle)}</strong><span>${koDate(d.date)}</span></div>
       ${d.items.map((x) => `<div class="timeline-item"><div class="timeline-time">${escapeHtml(x.time)}</div><div><div class="timeline-title">${escapeHtml(x.title)}</div><div class="timeline-detail">${escapeHtml(x.detail)}</div></div></div>`).join('')}
+      <a class="map-link" href="map.html?day=${i + 1}">이날 동선 3D 지도로 보기 →</a>
     </article>`).join('');
 
   $('#bookingList').innerHTML = data.bookings.map((b) => `
@@ -131,7 +132,7 @@ function renderRestaurantGroups(groups) {
       </div>
       <p>${escapeHtml(x.note || '')}</p>
       <div class="restaurant-tags">${(x.tags || []).map(t => `<span>${escapeHtml(t)}</span>`).join('')}</div>
-      <div class="food-links">${safeLink(x.url, '메뉴·상세 ↗')}${safeLink(mapUrl, '지도 ↗', 'food-link-secondary')}${safeLink(x.bookingUrl, '예약 페이지 ↗', 'food-link-secondary')}</div>
+      <div class="food-links"><a class="map-link" href="map.html?food=${encodeURIComponent(x.name)}">3D 지도</a>${safeLink(x.url, '메뉴·상세 ↗')}${safeLink(mapUrl, 'Google 지도 ↗', 'food-link-secondary')}${safeLink(x.bookingUrl, '예약 페이지 ↗', 'food-link-secondary')}</div>
     </article>`;
   };
   root.innerHTML = `<nav class="food-nav food-nav-primary" aria-label="숙소별 맛집 바로가기">
@@ -190,7 +191,9 @@ $$('.tab').forEach((btn) => btn.addEventListener('click', () => {
   $(`#${btn.dataset.target}`).classList.add('active');
 }));
 
-if (window.location.hash === '#restaurants') $('.tab[data-target="restaurants"]')?.click();
+if (['#restaurants', '#schedule'].includes(location.hash)) {
+  $(`.tab[data-target="${location.hash.slice(1)}"]`)?.click();
+}
 
 async function initChecklist(defaultItems) {
   const status = $('#checkStatus');

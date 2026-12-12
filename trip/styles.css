@@ -71,3 +71,7 @@ button,input,textarea{font:inherit}.hero{background:linear-gradient(135deg,#0d25
 .food-links .link-button,.food-link-secondary{margin:0;font-size:13px;min-height:40px;padding:9px 12px;display:inline-flex;align-items:center}
 .food-link-secondary{border:1px solid var(--line);border-radius:12px;color:var(--navy);font-weight:700;text-decoration:none}
 @media(max-width:760px){.restaurant-group-head{padding:14px}.restaurant-card{padding:15px}.restaurant-group,.food-category{scroll-margin-top:82px}}
+.map-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;background:#e1f5f1;color:#075e63;text-decoration:none;font-weight:800;padding:10px 14px;border-radius:12px;min-height:44px}
+.map-link:hover{background:#cdf0e8}
+.day-card .map-link,.food-links .map-link{font-size:13px}
+.day-card .map-link{margin-top:8px}

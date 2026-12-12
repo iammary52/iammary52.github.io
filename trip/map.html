@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="no-referrer">
+  <title>시드니 3D 지도 · 가족여행</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.15.0/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="map.css?v=1">
+  <script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.15.0/dist/maplibre-gl.js"></script>
+  <script type="module" src="map.js?v=1"></script>
+</head>
+<body>
+  <header>
+    <a class="icon" id="back" href="./" aria-label="여행 관리로 돌아가기"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg></a>
+    <h1>시드니 여행 지도</h1>
+    <nav aria-label="지도 보기">
+      <button data-mode="route" aria-pressed="true">동선</button>
+      <button data-mode="food">맛집·바</button>
+      <button data-mode="stay">숙소</button>
+    </nav>
+  </header>
+  <main>
+    <div id="map" aria-label="시드니 지도"></div>
+    <div id="notice" role="status">지도를 불러오는 중…</div>
+    <div id="choices" aria-label="일자 및 장소 필터"></div>
+    <div id="tools">
+      <button id="tilt" aria-label="평면 지도로 전환">2D</button>
+      <button id="fit" aria-label="전체 동선 보기" title="전체 보기"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="3"/></svg></button>
+      <button id="locate" aria-label="내 위치 보기" title="내 위치"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></button>
+    </div>
+    <div id="toast" role="status" hidden></div>
+  </main>
+  <section id="sheet" aria-label="여행 장소">
+    <div id="summary"></div>
+    <div id="content"></div>
+  </section>
+  <noscript>지도를 보려면 자바스크립트를 켜 주세요.</noscript>
+</body>
+</html>
