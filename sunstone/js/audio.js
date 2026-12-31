@@ -1,55 +1,55 @@
-'use strict';
-/* audio.js — 효과음과 배경음을 전부 합성 (파일 없음) */
-const SND=(()=>{
-let AC=null,master,mus,sfxG,nbuf,cabin=null,cabinG=null,muted=false,musOn=false,rev;
-try{muted=localStorage.getItem('skylog_mute')==='1';}catch(e){}
-function init(){
-  if(AC){if(AC.state==='suspended')AC.resume();return;}
-  try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
-  master=AC.createGain();master.gain.value=muted?0:.8;const comp=AC.createDynamicsCompressor();master.connect(comp);comp.connect(AC.destination);
-  mus=AC.createGain();mus.gain.value=.5;mus.connect(master);sfxG=AC.createGain();sfxG.gain.value=.7;sfxG.connect(master);
-  nbuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-  // 간단한 잔향
-  const ir=AC.createBuffer(2,AC.sampleRate*2.4,AC.sampleRate);for(let ch=0;ch<2;ch++){const x=ir.getChannelData(ch);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/x.length,2.6);}
-  rev=AC.createConvolver();rev.buffer=ir;const rg=AC.createGain();rg.gain.value=.5;rev.connect(rg);rg.connect(mus);
-  cabin=AC.createBufferSource();cabin.buffer=nbuf;cabin.loop=true;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=420;cabinG=AC.createGain();cabinG.gain.value=0;cabin.connect(f);f.connect(cabinG);cabinG.connect(master);cabin.start();
-  if(musOn)startMusic();
-}
-function tone(type,f0,f1,when,dur,vol,dest,att){if(!AC)return;const t=AC.currentTime+when,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);
-  if(att){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+att);}else g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0006,t+dur);o.connect(g);g.connect(dest||sfxG);o.start(t);o.stop(t+dur+.05);return g;}
-function noise(when,dur,vol,type,freq,dest){if(!AC)return;const t=AC.currentTime+when,s=AC.createBufferSource(),g=AC.createGain();s.buffer=nbuf;s.loop=true;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0006,t+dur);
-  const f=AC.createBiquadFilter();f.type=type;f.frequency.value=freq;s.connect(f);f.connect(g);g.connect(dest||sfxG);s.start(t,Math.random());s.stop(t+dur+.05);}
-const SF={
-  flap(){noise(0,.03,.22,'highpass',2600);tone('square',180,120,0,.02,.06);},
-  tap(){tone('sine',880,880,0,.05,.12);},
-  chime(){tone('sine',784,784,0,.9,.22);tone('sine',622,622,.38,1.1,.22);},
-  ding(){tone('sine',1047,1047,0,.8,.2);},
-  board(){[523,659,784,1047].forEach((f,i)=>tone('sine',f,f,i*.16,.7,.16));},
-  stamp(){tone('sine',120,50,0,.16,.6);noise(0,.09,.4,'lowpass',900);},
-  coin(){tone('square',1319,1319,0,.06,.1);tone('square',1760,1760,.06,.2,.1);},
-  ok(){tone('triangle',660,660,0,.1,.2);tone('triangle',990,990,.09,.22,.2);},
-  no(){tone('sawtooth',200,140,0,.22,.14);},
-  up(){[523,659,784,1047,1319,1568].forEach((f,i)=>{tone('triangle',f,f,i*.08,.4,.18);});},
-  touch(){tone('sine',90,40,0,.25,.5);noise(0,.25,.3,'bandpass',1400);},
-  thud(){tone('sine',110,30,0,.5,.9);noise(0,.4,.5,'lowpass',700);},
-  rev(){noise(0,2.2,.4,'bandpass',480);},
-  call(){tone('square',1200,1200,0,.05,.05);},
-  whoosh(){noise(0,.9,.3,'bandpass',700);},
-  fan(){[392,523,659,784,1047,784,1047,1319].forEach((f,i)=>{tone('triangle',f,f,i*.11,.5,.18);tone('sine',f/2,f/2,i*.11,.5,.12);});},
-  tear(){noise(0,.18,.35,'highpass',1800);}
+/* audio.js — 배경음악 · 효과음 · 주변 소리 (전부 합성, 파일 없음) */
+let AC=null,out,mus,sfxG,amb,rev,nb,muted=false;try{muted=localStorage.getItem('trip_mute')==='1';}catch(e){}
+export function init(){
+  if(AC){if(AC.state==='suspended')AC.resume();return;}try{AC=new(window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
+  out=AC.createGain();out.gain.value=muted?0:.85;const c=AC.createDynamicsCompressor();out.connect(c);c.connect(AC.destination);mus=AC.createGain();mus.gain.value=.5;mus.connect(out);sfxG=AC.createGain();sfxG.gain.value=.6;sfxG.connect(out);amb=AC.createGain();amb.gain.value=.5;amb.connect(out);
+  nb=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const ir=AC.createBuffer(2,AC.sampleRate*2,AC.sampleRate);for(let k=0;k<2;k++){const x=ir.getChannelData(k);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/x.length,3);}rev=AC.createConvolver();rev.buffer=ir;const g=AC.createGain();g.gain.value=.34;rev.connect(g);g.connect(mus);if(want){const w=want;want='';music(w);}if(wa)ambient(wa);}
+const mf=m=>440*Math.pow(2,(m-69)/12);const KS={};
+/* 줄 튕기는 소리(카플러스-스트롱) */
+function pluck(n,br){const k=n+'_'+br;if(KS[k])return KS[k];const sr=AC.sampleRate,f=mf(n),N=Math.max(2,Math.round(sr/f)),L=sr*1.9|0,b=AC.createBuffer(1,L,sr),d=b.getChannelData(0),r=new Float32Array(N);let p=0;for(let i=0;i<N;i++){p=p*(1-br)+(Math.random()*2-1)*br;r[i]=p;}let q=0;const dec=.9965-Math.max(0,n-60)*.00006;for(let i=0;i<L;i++){const j=(q+1)%N,v=r[q];d[i]=v;r[q]=(v+r[j])*.5*dec;q=j;}let m=0;for(let i=0;i<L;i++)m=Math.max(m,Math.abs(d[i]));for(let i=0;i<L;i++)d[i]*=.9/m*Math.min(1,(L-i)/(sr*.2));return KS[k]=b;}
+function note(t,n,dur,v,ins){
+  const g=AC.createGain();let o;const go=(a,s,r)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.setValueAtTime(v*s,t+Math.max(a,dur-.02));g.gain.linearRampToValueAtTime(0,t+dur+r);};
+  if(ins==='koto'||ins==='gut'||ins==='bouz'||ins==='oud'){const s=AC.createBufferSource();s.buffer=pluck(n,{koto:.85,gut:.42,bouz:.95,oud:.55}[ins]);g.gain.setValueAtTime(v*2.2,t);if(ins!=='koto')g.gain.setTargetAtTime(0,t+dur*1.1,.18);s.connect(g);s.start(t);if(ins==='bouz'&&dur>.3){for(let k=1;k<dur/.105;k++){const s2=AC.createBufferSource(),h=AC.createGain();s2.buffer=s.buffer;h.gain.setValueAtTime(v*1.3,t+k*.105);h.gain.setTargetAtTime(0,t+k*.105+.08,.05);s2.connect(h);h.connect(mus);s2.start(t+k*.105);s2.stop(t+k*.105+.4);}}}
+  else if(ins==='accord'){const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=2300;for(const[d,ty]of[[-7,'sawtooth'],[7,'sawtooth'],[0,'square']]){o=AC.createOscillator();o.type=ty;o.frequency.value=mf(n);o.detune.value=d;const h=AC.createGain();h.gain.value=.24;o.connect(h);h.connect(f);o.start(t);o.stop(t+dur+.12);}f.connect(g);go(.035,.85,.08);}
+  else if(ins==='flute'){o=AC.createOscillator();o.type='triangle';o.frequency.value=mf(n);const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=5.2;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(mf(n)*.008,t+.35);l.connect(lg);lg.connect(o.frequency);l.start(t);l.stop(t+dur+.2);o.connect(g);o.start(t);o.stop(t+dur+.2);go(.05,.8,.12);}
+  else if(ins==='piano'){for(const[m,a]of[[1,1],[2,.35],[3,.14],[4.01,.07]]){o=AC.createOscillator();o.frequency.value=mf(n)*m;const h=AC.createGain();h.gain.setValueAtTime(a,t);h.gain.exponentialRampToValueAtTime(.001,t+1.6/m+.3);o.connect(h);h.connect(g);o.start(t);o.stop(t+2);}g.gain.setValueAtTime(v,t);g.gain.setTargetAtTime(0,t+dur*1.3,.22);}
+  else if(ins==='bass'){o=AC.createOscillator();o.type='triangle';o.frequency.value=mf(n);o.connect(g);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.002,t+Math.max(.25,dur));o.start(t);o.stop(t+dur+.3);}
+  else if(ins==='pad'){const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=900;for(const d of[-6,6]){o=AC.createOscillator();o.type='sawtooth';o.frequency.value=mf(n);o.detune.value=d;o.connect(f);o.start(t);o.stop(t+dur+.8);}f.connect(g);go(.35,.9,.6);}
+  else if(ins==='brass'){const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(500,t);f.frequency.linearRampToValueAtTime(2600,t+.06);f.frequency.linearRampToValueAtTime(1500,t+dur);o=AC.createOscillator();o.type='sawtooth';o.frequency.value=mf(n);o.connect(f);f.connect(g);o.start(t);o.stop(t+dur+.1);go(.03,.8,.06);}
+  g.connect(mus);if(ins!=='bass')g.connect(rev);}
+function drum(t,k,v){const N=(d,f,ty,a)=>{const s=AC.createBufferSource(),g=AC.createGain(),q=AC.createBiquadFilter();s.buffer=nb;q.type=ty;q.frequency.value=f;g.gain.setValueAtTime(a*v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(q);q.connect(g);g.connect(mus);s.start(t,Math.random());s.stop(t+d);},T=(a,b,d,q)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);g.gain.setValueAtTime(q*v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(mus);o.start(t);o.stop(t+d);};
+  if(k==='k')T(140,45,.16,.9);else if(k==='s')N(.14,1800,'bandpass',.5);else if(k==='h')N(.04,8000,'highpass',.2);else if(k==='d')T(210,90,.22,.8);else if(k==='t')N(.05,3200,'bandpass',.6);else if(k==='b')N(.2,3600,'bandpass',.16);}
+const SE={c:0,d:2,e:4,f:5,g:7,a:9,b:11};
+function parse(m){const ev=[];let o=4,L=8,t=0,i=0;while(i<m.length){const c=m[i++];const num=()=>{let s='';while(/\d/.test(m[i]||''))s+=m[i++];return+s;},len=()=>{const n=num()||L;let b=4/n;while(m[i]==='.'){b*=1.5;i++;}return b;};
+    if(c==='o')o=num();else if(c==='>')o++;else if(c==='<')o--;else if(c==='l')L=num();else if(c==='r')t+=len();else if(c==='['){const N=[];let q='';while(m[i]!==']')q+=m[i++];i++;let oo=o;for(let k=0;k<q.length;k++){if(q[k]==='>'){oo++;continue;}if(q[k]==='<'){oo--;continue;}let s=SE[q[k]];if(q[k+1]==='+'){s++;k++;}else if(q[k+1]==='-'){s--;k++;}N.push(12*(oo+1)+s);}const b=len();ev.push([t,b*.94,N]);t+=b;}
+    else if(SE[c]!==undefined){let s=SE[c];if(m[i]==='+'){s++;i++;}else if(m[i]==='-'){s--;i++;}const b=len();ev.push([t,b*.94,[12*(o+1)+s]]);t+=b;}}return{ev,t};}
+const rp=(s,n)=>Array(n).fill(s).join(' ');
+const SONG={
+ title:{b:92,c:[['piano',.17,'o5 e4g8a8g4e4 d4e8g8d2 c4d8e8g4e4 d2.r4 e4g8a8>c4<b8a8 g4e8d8e2 f4a8g8e4d4 c2.r4'],['gut',.1,'l8 o3 cg>ceg e c<g <g>dgb>d<bgd< a>eab+>e<b+ae <f>cfa>c<afc< cg>ceg e c<g <a>eab+>e<b+ae <f>cfa>c<afc< cg>cegec<g'.replace(/b\+/g,'>c<').replace(/ e c/g,'ec')],['pad',.022,'o3 [ceg]1 [gb>d]1 [a>ce]1 [fa>c]1 [ceg]1 [a>ce]1 [fa>c]1 [ceg]1'],['bass',.2,'o2 c2g2 <g2>d2 <a2>e2 <f2>c2 c2g2 <a2>e2 <f2g2 >c2c2']]},
+ paris:{b:156,w:3,c:[['accord',.13,'o5 e4.d+8e4 a2>c4 <b4.a8g+4 a2.e4.d+8e4 g2b4 a4.g8f+4 g2. f4.e8f4 a2>d4 c4.<b8a4 >c2<a4 b4.a8g+4 b4a4g+4 a4e4c4 <a2.'],['accord',.045,'o4 '+['[a>ce]','[a>ce]','[eg+b]','[a>ce]','[egb]','[egb]','[df+a]','[gb>d]','[fa>d]','[fa>d]','[a>ce]','[a>ce]','[eg+b]','[eg+b]','[a>ce]','[a>ce]'].map(x=>'r4'+x+'4'+x+'4').join(' ')],['bass',.24,'o2 a2.e2.e2.a2. e2.<b2.>d2.g2. d2.<a2.>a2.e2. e2.<b2.>a2.<a2.'],['dr',.3,rp('l4 k h h',16)]]},
+ kyoto:{b:84,c:[['koto',.13,'o5 d4e-8g8a4g4 e-4d8<b-8a2 >d8e-8g8a8b-4a8g8 a2.r4 b-4a8g8e-4g4 a8g8e-8d8<b-2 a8b-8>d8e-8g4e-8d8 d2.r4'],['flute',.06,'o5 r1 r1 r1 d2e-4g4 a1 g2e-2 d1 <a2>d2'],['koto',.07,'l8 o3 '+rp('d>a<d>g<d>a<d>g< ',2)+rp('e->b-<e->g<d>a<d>g< ',2)+rp('g>d<g>b-<d>a<d>g< ',2)+rp('a>e-<a>g<d>a<d>g<',2)],['bass',.15,'o2 d1d1e-1d1g1d1a1d1'.replace(/a1/,'<a1>')],['dr',.22,rp('l4 d r r t8 t8',8)]]},
+ santorini:{b:112,c:[['bouz',.075,'o5 d4c+8d8e4f+4 g4f+8e8d2 e4d8e8f+4a4 g2f+2 b4a8g8f+4e4 f+4e8d8c+2 d4e8f+8g4e4 d2.r4'],['gut',.09,rp('l8 o3 d[f+a>d]<a[f+a>d]d[f+a>d]<a[f+a>d]',1)+' '+['g','a','g','g','a','g','d'].map(k=>({g:'o2g o3[gb>d] <d> [gb>d]<g>[gb>d]<d>[gb>d]',a:'o2a o3[a>c+e] <e> [a>c+e]<a>[a>c+e]<e>[a>c+e]',d:'o3d[f+a>d]<a[f+a>d]d[f+a>d]<a[f+a>d]'}[k])).join(' ')],['bass',.2,'o2 d2<a2 g2>d2 <a2>e2 <g2>d2 g2d2 <a2>e2 <g2a2 >d2d2'],['dr',.3,rp('l8 k h s h k k s h',8)]]},
+ giza:{b:104,c:[['oud',.13,'o4 d8e-8f+8g8a4g8f+8 e-4d4d2 f+8g8a8b-8>c4<b-8a8 g4f+4e-2 a4b-8a8g8f+8e-8d8 e-8f+8g8a8f+2 g8f+8e-8d8c4e-4 d2.r4'],['flute',.05,'o5 r1 a2b-4a4 r1 g2f+2 d1 e-2f+2 g2e-2 d1'],['bass',.2,rp('l8 o2 d r d a d r a d',2)+rp(' d r d a <g> r g a',1)+' '+rp('e- r e- b- e- r e- d',1)+rp(' d r d a d r a d',2)+' c r c g e- r e- c'+' d r d a d r a d'],['dr',.42,rp('l16 d r r t d r t r d r t t r r t r',8)]]},
+ newyork:{b:126,c:[['brass',.07,'l8 o5 r g b-g>c<b-g4 f4g f d+4c4 r g b-g>c4d+4 c2r2 r d+c<b-g4b-4 >c4<a+g f4g4 r c d+f g4f d+ c2.r4'.replace(/a\+/g,'b-')],['piano',.09,rp('l8 r4[>ce-gb-]8r8r8[ce-gb-]8r4 r4[fa>ce-]8r8r8[fa>ce-]8r4 '.replace('>c','c'),4)],['bass',.25,'l4 o2 '+rp('c e- f f+ g b- a f ',3)+'c g b- g c c r c'.replace('c c r c','c c c c')],['dr',.38,rp('l8 h h8 s h16 h16 h h s h',8).replace(/h8/g,'h')+'']]},
+ memory:{b:70,c:[['piano',.17,'o5 g4e8g8>c4<b4 a4f8a8g2 f4d8f8e4c4 d2.r4 g4e8g8>c4d4 e4c8<a8g2 f4a8f8e4d4 c2.r4'],['piano',.075,'l8 o3 ceg>c<gege <fa>c f<a>c<a>c< ceg>c<gege <gb>dgd<b>d<b> ceg>c<gege <a>ceae c e c <fa>cfg<b>d g ceg>c<gege'.replace(/ (?=[a-g])/g,'')],['pad',.02,'o3 [ceg]1 [fa>c]1 [ceg]1 [gb>d]1 [ceg]1 [a>ce]1 [fa>c]1 [ceg]1']]},
+ play:{b:148,c:[['piano',.12,'l8 o5 c e g e a g e4 d f a f b a g4 c e g >c<b g a b >c4<g4e4c4'],['gut',.1,rp('l8 o4 [ceg]r[ceg][ceg]r[ceg][ceg]r [dfa]r[dfa][dfa][gb>d]r[gb>d]r',2)],['bass',.24,'l4 o2 cgcg dagg cgeg c<g>cc'],['dr',.4,rp('l8 k h s h k k s h',4)]]}
 };
-const last={};
-function sfx(n){if(!AC||AC.state!=='running')return;const t=AC.currentTime;if(last[n]&&t-last[n]<.025)return;last[n]=t;SF[n]&&SF[n]();}
-function cabinVol(v){if(cabinG)cabinG.gain.setTargetAtTime(v,AC.currentTime,.4);}
-/* 배경음: 느린 화음 위에 5음계 음을 드문드문 얹는 생성형 라운지 음악 */
-const CH=[[48,55,64,71],[45,52,60,67],[41,48,57,64],[43,50,59,65]],PENT=[72,74,76,79,81,84,86,88];let mi=0,mTimer=null;
-const mf=m=>440*Math.pow(2,(m-69)/12);
-function bar(){if(!AC||!musOn||AC.state!=='running')return;const ch=CH[mi%4];mi++;
-  for(const n of ch){const g=tone('sine',mf(n),mf(n),0,5.2,.07,mus,1.2);if(g)g.connect(rev);const g2=tone('triangle',mf(n+12)*1.003,mf(n+12),0,5,.025,mus,1.6);if(g2)g2.connect(rev);}
-  tone('sine',mf(ch[0]-12),mf(ch[0]-12),0,4.6,.12,mus,.3);
-  for(let i=0;i<5;i++){if(Math.random()<.62){const n=PENT[(Math.random()*PENT.length)|0]+(ch[0]%12===5?0:0),w=i*.96+Math.random()*.3;const g=tone('sine',mf(n),mf(n),w,1.6,.06,mus,.01);if(g)g.connect(rev);}}
-}
-function startMusic(){musOn=true;if(!AC||mTimer)return;bar();mTimer=setInterval(bar,4800);}
-function mute(v){muted=v===undefined?!muted:v;if(master)master.gain.value=muted?0:.8;try{localStorage.setItem('skylog_mute',muted?'1':'0');}catch(e){}return muted;}
-return{init,sfx,cabinVol,startMusic,mute,get muted(){return muted;}};
-})();
+for(const k in SONG){const s=SONG[k];s.L=0;s.tr=s.c.map(([i,v,m])=>{if(i==='dr'){const ev=[];let L=8,t=0;for(const w of m.split(/\s+/)){if(!w)continue;if(w[0]==='l'){L=+w.slice(1);continue;}const n=+w.slice(1)||L;if(w[0]!=='r')ev.push([t,0,w[0]]);t+=4/n;}s.L=Math.max(s.L,0);return{i,v,ev,t};}const p=parse(m.replace(/\s+/g,''));s.L=Math.max(s.L,p.t);return{i,v,ev:p.ev,t:p.t};});}
+export const _S=SONG;
+let cur=null,want='',wa='',tmr=null,t0=0,pos=[],loop=[],base='';
+export function music(n){want=n;if(!AC)return;if(cur===n)return;cur=n;if(!n)return;const s=SONG[n];t0=AC.currentTime+.12;pos=s.tr.map(()=>0);loop=s.tr.map(()=>0);if(!tmr)tmr=setInterval(tick,60);}
+function tick(){if(!AC||AC.state!=='running'||!cur)return;const s=SONG[cur],sp=60/s.b,now=AC.currentTime;if(t0+0<now-3&&pos.every(p=>p===0))t0=now+.1;s.tr.forEach((r,k)=>{for(let g=0;g<200;g++){const e=r.ev[pos[k]];if(!e){pos[k]=0;loop[k]++;continue;}const t=t0+(loop[k]*s.L+e[0])*sp;if(e[0]>=s.L){pos[k]++;continue;}if(t>now+.25)break;if(t>now-.04){if(r.i==='dr')drum(t,e[2],r.v);else for(const n of e[2])note(t,n,e[1]*sp,r.v,r.i);}pos[k]++;}});}
+/* 주변 소리 */
+let an=[];export function ambient(kind){wa=kind;if(!AC)return;for(const n of an){try{n.stop();}catch(e){}}an=[];const loopN=(f,ty,v,lf,ld)=>{const s=AC.createBufferSource(),q=AC.createBiquadFilter(),g=AC.createGain();s.buffer=nb;s.loop=true;q.type=ty;q.frequency.value=f;g.gain.value=v;if(lf){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=lf;lg.gain.value=v*ld;l.connect(lg);lg.connect(g.gain);l.start();an.push(l);}s.connect(q);q.connect(g);g.connect(amb);s.start();an.push(s);};
+  if(kind==='sea'){loopN(520,'lowpass',.13,.11,.7);loopN(1900,'bandpass',.02,.13,.9);}else if(kind==='city'){loopN(300,'lowpass',.09,.07,.3);}else if(kind==='wind'){loopN(420,'bandpass',.09,.09,.7);}else if(kind==='river')loopN(700,'bandpass',.045,.2,.3);}
+setInterval(()=>{if(!AC||AC.state!=='running'||!wa||document.hidden)return;if(Math.random()<.3&&wa!=='city'){const t=AC.currentTime,f=2400+Math.random()*1400,n=2+Math.random()*3|0;for(let i=0;i<n;i++){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(f,t+i*.13);o.frequency.exponentialRampToValueAtTime(f*(1.2+Math.random()*.3),t+i*.13+.06);g.gain.setValueAtTime(0,t+i*.13);g.gain.linearRampToValueAtTime(.02,t+i*.13+.02);g.gain.linearRampToValueAtTime(0,t+i*.13+.09);o.connect(g);g.connect(amb);o.start(t+i*.13);o.stop(t+i*.13+.1);}}},1300);
+/* 효과음 */
+const T=(ty,a,b,w,d,v)=>{const t=AC.currentTime+w,o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.setValueAtTime(a,t);if(a!==b)o.frequency.exponentialRampToValueAtTime(Math.max(20,b),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0006,t+d);o.connect(g);g.connect(sfxG);o.start(t);o.stop(t+d+.02);};
+const Z=(w,d,v,ty,f)=>{const t=AC.currentTime+w,s=AC.createBufferSource(),g=AC.createGain(),q=AC.createBiquadFilter();s.buffer=nb;q.type=ty;q.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0006,t+d);s.connect(q);q.connect(g);g.connect(sfxG);s.start(t,Math.random());s.stop(t+d);};
+const X={tap(){T('sine',900,1100,0,.06,.14);},blip(){T('triangle',620,640,0,.03,.05);},step(){Z(0,.05,.05,'lowpass',900);},jump(){T('sine',330,620,0,.12,.12);},land(){T('sine',130,70,0,.08,.2);},open(){T('sine',520,780,0,.1,.12);T('sine',780,1040,.07,.14,.1);},ok(){T('triangle',784,784,0,.1,.18);T('triangle',1175,1175,.08,.22,.18);},no(){T('sine',240,170,0,.2,.2);},coin(){T('sine',1319,1319,0,.07,.1);T('sine',1760,1760,.06,.22,.1);},
+ star(){[784,988,1175,1568].forEach((f,i)=>T('triangle',f,f,i*.08,.3,.14));},fan(){[523,659,784,1047,784,1047,1319].forEach((f,i)=>{T('triangle',f,f,i*.11,.4,.16);T('sine',f/2,f/2,i*.11,.4,.1);});},shut(){Z(0,.04,.5,'highpass',2500);Z(.09,.06,.4,'highpass',1600);},page(){Z(0,.22,.22,'bandpass',2600);},meow(){const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain(),q=AC.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(520,t);o.frequency.linearRampToValueAtTime(820,t+.14);o.frequency.linearRampToValueAtTime(560,t+.42);q.type='bandpass';q.frequency.setValueAtTime(900,t);q.frequency.linearRampToValueAtTime(1900,t+.16);q.frequency.linearRampToValueAtTime(900,t+.42);q.Q.value=3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.26,t+.06);g.gain.linearRampToValueAtTime(0,t+.45);o.connect(q);q.connect(g);g.connect(sfxG);o.start(t);o.stop(t+.5);},bite(){Z(0,.07,.35,'bandpass',1500);Z(.09,.05,.22,'bandpass',2200);},stamp(){T('sine',120,50,0,.16,.6);Z(0,.08,.3,'lowpass',900);},splash(){Z(0,.3,.3,'bandpass',1200);T('sine',600,200,0,.15,.1);},don(){T('sine',170,60,0,.3,.9);Z(0,.05,.25,'lowpass',700);},ka(){Z(0,.06,.5,'bandpass',2800);T('square',900,700,0,.04,.08);},swish(){Z(0,.2,.25,'bandpass',3200);},bounce(){T('sine',180,90,0,.12,.4);},whoosh(){Z(0,.7,.25,'bandpass',600);},heart(){T('sine',660,880,0,.16,.14);T('sine',880,1175,.12,.24,.14);},bell(){for(const f of[523,1046,1390])T('sine',f,f,0,1.6,.14);},hoof(){T('sine',210,120,0,.05,.25);}};
+const la={};export function sfx(n){if(!AC||AC.state!=='running'||!X[n])return;const t=AC.currentTime;if(la[n]&&t-la[n]<.03)return;la[n]=t;X[n]();}
+export function mute(){muted=!muted;if(out)out.gain.value=muted?0:.85;try{localStorage.setItem('trip_mute',muted?'1':'0');}catch(e){}return muted;}
+export const isMuted=()=>muted,clock=()=>AC?AC.currentTime:performance.now()/1000;
+export function suspend(v){if(AC)v?AC.suspend():AC.resume();}
