@@ -11,14 +11,14 @@ const isTouch=('ontouchstart' in window)||matchMedia('(pointer:coarse)').matches
 const wide=()=>innerWidth>=900;
 
 /* ---------------- 상태 ---------------- */
-const DEF=()=>({v:1,cur:'ICN',coins:300,miles:0,life:0,utc:1,log:[],visited:{ICN:{n:1,t:1}},routes:{},types:{},liv:{},butter:0,lands:0,sumFpm:0,handLand:{},nightLand:0,equator:0,dateline:0,polar:0,km:0,hours:0,longest:0,shortest:0,quest:0,ach:{},quizOk:0,quizAt:'',premium:0,first:0,n:0,tut:0});
+const DEF=()=>({v:1,cur:'ICN',coins:300,miles:0,life:0,utc:1,log:[],visited:{ICN:{n:1,t:1}},routes:{},types:{},liv:{},butter:0,lands:0,sumFpm:0,handLand:{},nightLand:0,equator:0,dateline:0,polar:0,km:0,hours:0,longest:0,shortest:0,quest:0,ach:{},quizOk:0,quizAt:'',premium:0,first:0,n:0,tut:0,stars:0,perfect:0,auto:0,arc:'',arcP:{},best:{}});
 let S=DEF(),hasSave=false;
 try{const s=JSON.parse(localStorage.getItem('skylog_v1')||'null');if(s&&s.cur&&AP[s.cur]){S=Object.assign(DEF(),s);hasSave=true;}}catch(e){}
 const save=()=>{try{localStorage.setItem('skylog_v1',JSON.stringify(S));}catch(e){}};
 const tierIdx=()=>{let i=0;TIERS.forEach((t,k)=>{if(S.life>=t.m)i=k;});return i;};
 function stats(){const codes=Object.keys(S.visited),cs=new Set(),ct=new Set();let sea=0;for(const c of codes){const a=AP[c];cs.add(a.country);ct.add(a.cont);if(a.env==='s')sea++;}
   return{flights:S.n,countries:cs.size,butter:S.butter,airports:codes.length,tier:tierIdx(),types:Object.keys(S.types).length,conts:ct.size,premium:S.premium,equator:S.equator,km:S.km,typeSet:S.types,
-    hardLand:Object.keys(S.handLand).filter(c=>AP[c].diff===2).length,visited:S.visited,handLand:S.handLand,liv:S.liv,first:S.first,quizOk:S.quizOk,longest:S.longest,shortest:S.shortest,dateline:S.dateline,polar:S.polar,seaAp:sea,nightLand:S.nightLand};}
+    hardLand:Object.keys(S.handLand).filter(c=>AP[c].diff===2).length,visited:S.visited,handLand:S.handLand,liv:S.liv,first:S.first,quizOk:S.quizOk,longest:S.longest,shortest:S.shortest,dateline:S.dateline,polar:S.polar,seaAp:sea,nightLand:S.nightLand,stars:S.stars,perfect:S.perfect};}
 const dateAt=(utc,lon)=>new Date(Date.UTC(2026,0,1)+(utc+lon/15)*3600e3);
 const p2=n=>String(n).padStart(2,'0');
 const dstr=d=>p2(d.getUTCMonth()+1)+'.'+p2(d.getUTCDate()),tstr=d=>p2(d.getUTCHours())+':'+p2(d.getUTCMinutes());
@@ -69,9 +69,9 @@ VIEW.board=()=>{const fl=board(),a=AP[S.cur];
     h+=`<div class="brow" data-i="${i}">${flapH(f.to)}<div class="mid"><div class="city">${b.city}${nw?'<span class="tag n">NEW</span>':''}${f.to===dailyCode?'<span class="tag d">오늘의 목적지 ×2</span>':''}${f.liv?'<span class="tag s">특별 도장</span>':''}${b.diff?`<span class="tag h">${'★'.repeat(b.diff)}</span>`:''}</div>
       <div class="sub">${f.no} · ${T.name} · ${fmt(f.d)}km · ${Math.floor(f.h)}h${p2(Math.round(f.h%1*60))}m</div></div><div class="pr">₩${fmt(f.price)}<small>GATE ${f.gate}</small></div></div>`;});
   h+=`</div><div class="note">지구본에서 공항을 직접 눌러도 항공편을 찾을 수 있어요. 지금 등급(${TIERS[tierIdx()].n})으로는 <b>${fmt(Math.min(range(),20000))}km</b>까지 갈 수 있습니다.</div>`;
-  if(S.quizAt!==S.cur+S.n)h+=`<button class="btn2" id="qz">🛋 라운지 퀴즈 풀고 여행 경비 벌기</button>`;
+  h+=`<button class="btn2" id="qz">🎮 공항 미니게임으로 여행 경비 벌기</button><button class="btn2" id="au">비행 중 미니게임: ${S.auto?'꺼짐 (착륙만)':'켜짐'}</button>`;
   openSheet('board',`출발 <small>${a.code} ${a.city}</small>`,h);runFlaps($('sb'));
-  $('sb').querySelectorAll('.brow').forEach(r=>r.onclick=()=>{SND.sfx('tap');ticket(fl[+r.dataset.i]);});const q=$('qz');if(q)q.onclick=()=>{SND.sfx('tap');quiz();};
+  $('sb').querySelectorAll('.brow').forEach(r=>r.onclick=()=>{SND.sfx('tap');ticket(fl[+r.dataset.i]);});const q=$('qz');if(q)q.onclick=()=>{SND.sfx('tap');arcade();};$('au').onclick=()=>{S.auto=S.auto?0:1;save();SND.sfx('tap');VIEW.board();};
   const d=Math.max(...fl.map(f=>f.d));GLOBE.cam.td=Math.max(2.1,Math.min(3.6,1.7+d/3800));GLOBE.cam.tl=a.lat;GLOBE.cam.to=a.lon;};
 function ticket(f){const a=AP[S.cur],b=AP[f.to],T=TY[f.ty],A=AIRLINES.find(x=>x.c===f.al),dep=dateAt(S.utc+.75,a.lon),arr=dateAt(S.utc+.75+f.h,b.lon);let cab=0;
   const html=()=>{const C=CABINS[cab],mc=Math.round(f.d*C.mile*.25);return `<div class="bp"><div class="hd" style="background:linear-gradient(90deg,${A.col},${A.col2})"><span>${A.name}</span><span>BOARDING PASS</span></div>
@@ -104,7 +104,7 @@ function book(f,cab){const C=CABINS[cab],mc=Math.round(f.d*C.mile*.25);if(S.coin
   else if(fg.po&&mid<.8)evs.push({p:.5,s:'창밖에 오로라가 보입니다 🌌'});else if(f.d>3000)evs.push({p:.6+r()*.2,s:['구름 위로 해가 떠오릅니다 🌅','날개 끝에 달이 걸렸습니다 🌙','창밖으로 번개 구름이 지나갑니다 ⛈'][(r()*3)|0]});
   if(up)evs.push({p:.06,s:'깜짝 업그레이드! 비즈니스석으로 모십니다 🥂',ding:1});
   evs.sort((x,y)=>x.p-y.p);
-  FL={f,cab,va,vb,p:0,T:Math.max(7,Math.min(17,6+f.d/1150)),fast:false,evs,fg,hdg:0,done:false,sh:0};PREVIEW=null;
+  FL={f,cab,va,vb,p:0,T:Math.max(7,Math.min(17,6+f.d/1150)),fast:false,evs,fg,hdg:0,done:false,sh:0,ms:{tk:1,mid:1,st:1},mid:false,hold:false,storm:mid>=.3&&mid<.55};PREVIEW=null;
   closeSheet();$('nav').classList.add('hide');SND.sfx('tear');setTimeout(()=>SND.sfx('board'),250);SND.cabinVol(.16);
   const T=TY[f.ty];$('fly').classList.remove('hide');
   $('fly').innerHTML=`<div class="t"><span>${a.code} → ${b.code}</span><small>${f.no} · ${T.name} · ${CABINS[cab].n}</small></div><div class="pg"><i id="fp"></i><b id="fpl">✈</b></div>
@@ -112,9 +112,12 @@ function book(f,cab){const C=CABINS[cab],mc=Math.round(f.d*C.mile*.25);if(S.coin
     <div class="a"><button class="btn2" id="ff">▶▶ 빨리 감기</button></div>`;
   $('ff').onclick=()=>{FL.fast=!FL.fast;$('ff').textContent=FL.fast?'▶ 보통 속도':'▶▶ 빨리 감기';SND.sfx('tap');};
   top();save();
+  if(!S.auto){FL.hold=true;$('fly').classList.add('hide');const hr=dateAt(S.utc+.75,a.lon).getUTCHours();MINI.run('takeoff',mopts(f,hr<6||hr>=19),r=>{FL.ms.tk=r.stars;FL.hold=false;$('fly').classList.remove('hide');last=performance.now();});}
 }
+const mopts=(f,night)=>{const A=AIRLINES.find(x=>x.c===f.al)||AIRLINES[0];return{type:TY[f.ty],col:A.col,col2:A.col2,livery:f.liv,touch:isTouch,sfx:SND.sfx,night};};
 function updFlight(dt){
-  const F=FL,f=F.f,T=TY[f.ty];if(F.done)return;F.p=Math.min(1,F.p+dt/F.T*(F.fast?5:1));if(F.sh>0)F.sh-=dt;
+  const F=FL,f=F.f,T=TY[f.ty];if(F.done||F.hold)return;F.p=Math.min(1,F.p+dt/F.T*(F.fast?5:1));
+  if(!F.mid&&F.p>=.45){F.mid=true;if(!S.auto){F.hold=true;SND.cabinVol(.05);MINI.run(f.h<1.2||F.storm||Math.random()<.4?'storm':'meal',mopts(f,false),r=>{F.ms.mid=r.stars;F.ms.bonus=r.bonus||0;F.hold=false;SND.cabinVol(.16);last=performance.now();});return;}}if(F.sh>0)F.sh-=dt;
   while(F.evs.length&&F.evs[0].p<=F.p){const e=F.evs.shift();toast(e.s);if(e.ding)SND.sfx('chime');if(e.shake)F.sh=1.6;}
   const v=GLOBE.slerp(F.va,F.vb,F.p),ll=GLOBE.v2ll(v),cz=Math.max(1.9,Math.min(3.1,1.55+f.d/5200));
   GLOBE.cam.tl=Math.max(-78,Math.min(78,ll[0]));GLOBE.cam.to=ll[1];GLOBE.cam.td=cz;GLOBE.cam.tOffY=wide()?0:innerHeight*.07;
@@ -128,8 +131,9 @@ function landPrompt(){const b=AP[FL.f.to];$('fly').classList.add('hide');
     <button class="btn" id="lm">🕹 직접 착륙한다</button><button class="btn2" id="la">오토랜드에 맡긴다</button>`);
   $('lm').onclick=()=>{closeModal();const f=FL.f,T=TY[f.ty],A=AIRLINES.find(x=>x.c===f.al),hr=dateAt(S.utc+.75+f.h,b.lon).getUTCHours()+dateAt(S.utc+.75+f.h,b.lon).getUTCMinutes()/60;
     const night=hr<5.5||hr>=19.5,dusk=!night&&(hr<7||hr>=17.5);FL.night=night;
-    LAND.start({type:T,col:A.col,col2:A.col2,livery:f.liv,env:b.env,diff:b.diff,night,dusk,wx:b.env!=='d'&&Math.random()<.16?'rain':'clear',voice:!SND.muted,airbus:T.mk==='에어버스',touch:isTouch,sfx:SND.sfx},res=>arrive(res));};
-  $('la').onclick=()=>{closeModal();SND.sfx('touch');setTimeout(()=>SND.sfx('rev'),300);arrive(null);};}
+    LAND.start({type:T,col:A.col,col2:A.col2,livery:f.liv,env:b.env,diff:b.diff,night,dusk,wx:b.env!=='d'&&Math.random()<.16?'rain':'clear',voice:!SND.muted,airbus:T.mk==='에어버스',touch:isTouch,sfx:SND.sfx},res=>afterLand(res));};
+  $('la').onclick=()=>{closeModal();SND.sfx('touch');setTimeout(()=>SND.sfx('rev'),300);afterLand(null);};}
+function afterLand(res){const b=AP[FL.f.to];if(S.auto){arrive(res);return;}MINI.run('stamp',{stampImg:stampCv(b,dstr(dateAt(S.utc+1.25+FL.f.h,b.lon)),220),ap:b,touch:isTouch,sfx:SND.sfx},r=>{FL.ms.st=r.stars;arrive(res);});}
 function modal(h){$('mc').innerHTML=h;$('modal').classList.remove('hide');$('mc').scrollTop=0;}
 function closeModal(){$('modal').classList.add('hide');}
 
@@ -142,12 +146,13 @@ function stampCv(a,date,size=190){const c=document.createElement('canvas');c.wid
   x.font=`700 ${size*.21}px 'B612',sans-serif`;x.fillText(a.code,0,-R*.06);
   x.font=`700 ${size*.062}px 'B612 Mono',monospace`;x.fillText(date,0,R*.33);x.font=`700 ${size*.05}px 'B612',sans-serif`;x.fillText('✈ ARRIVAL · 입국',0,R*.56);
   x.globalCompositeOperation='destination-out';const r=rng(h);for(let i=0;i<260;i++){x.globalAlpha=r()*.8;x.fillRect((r()-.5)*size,(r()-.5)*size,r()*2.4,r()*2.4);}return c;}
-const RNAME=['버터 랜딩 🧈','좋은 착륙','조금 쿵','하드 랜딩'];
+const RNAME=['버터 랜딩 🧈','좋은 착륙','조금 쿵','하드 랜딩'],st3=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 function arrive(res){
   const F=FL,f=F.f,a=AP[S.cur],b=AP[f.to],T=TY[f.ty],first=!S.visited[f.to],before=stats(),tierB=tierIdx(),C=CABINS[F.cab];
-  const hand=res&&!res.fail,mult=!res?1:res.fail?.9:[1.6,1.3,1.1,.9][res.rating];
+  const ms=F.ms,hand=res&&!res.fail,mult=(!res?1:res.fail?.9:[1.6,1.3,1.1,.9][res.rating])+(ms.tk-1)*.07+(ms.mid-1)*.07+(ms.st-1)*.05;
+  const got=ms.tk+ms.mid+ms.st+(hand?3-res.rating:0),perfect=!S.auto&&ms.tk===3&&ms.mid===3&&ms.st===3&&hand&&res.rating===0;S.stars+=got;if(perfect)S.perfect++;
   const coins=Math.round((30+f.d*.03)*(first?2.2:.9)*mult),miles=Math.round(f.d*.621*C.mul*(first?1.5:1)*(f.to===dailyCode?2:1)*(1+(mult-1)*.5)*(F.fg.tail?1.1:1));
-  S.coins+=coins;S.miles+=miles;S.life+=miles;S.utc+=.75+f.h+.5;S.km+=f.d;S.hours+=f.h;S.n++;S.longest=Math.max(S.longest,f.d);S.shortest=S.shortest?Math.min(S.shortest,f.d):f.d;
+  S.coins+=coins+(ms.bonus||0)*15;S.miles+=miles;S.life+=miles;S.utc+=.75+f.h+.5;S.km+=f.d;S.hours+=f.h;S.n++;S.longest=Math.max(S.longest,f.d);S.shortest=S.shortest?Math.min(S.shortest,f.d):f.d;
   const key=[S.cur,f.to].sort().join('-');S.routes[key]=(S.routes[key]||0)+1;
   S.visited[f.to]=S.visited[f.to]||{n:0,t:S.utc};S.visited[f.to].n++;
   const newType=!S.types[f.ty];S.types[f.ty]=S.types[f.ty]||{n:0,c:{}};S.types[f.ty].n++;S.types[f.ty].c[C.id]=1;
@@ -158,6 +163,7 @@ function arrive(res){
   S.cur=f.to;S.quizAt='';
   // 목표 · 업적
   const ev=[];let st=stats();
+  if(perfect)ev.push('🌟 퍼펙트 플라이트! 모든 미니게임 최고 등급');if(ms.bonus)ev.push('💨 순풍 고리 '+ms.bonus+'개 통과 (+₩'+ms.bonus*15+')');
   if(first)ev.push('🆕 새 공항 '+b.code+' — 수익 ×2.2 · 마일 ×1.5');if(f.to===dailyCode)ev.push('🎯 오늘의 목적지 — 마일 ×2');
   if(before.countries<st.countries)ev.push('🛂 새로운 나라: '+b.country);if(before.conts<st.conts)ev.push('🌏 새로운 대륙: '+CONT[b.cont]);
   if(newType)ev.push('✈️ 새 기종 기록: '+T.name);if(newLiv)ev.push('✨ 특별 도장 수집: '+LIVERIES.find(l=>l.id===f.liv).name);
@@ -169,6 +175,7 @@ function arrive(res){
   const d=dateAt(S.utc,b.lon);
   modal(`<h3>${b.city} 도착</h3><div class="s">${b.country} · ${dstr(d)} ${tstr(d)} 현지${res?' · '+(res.fail?'복행 후 오토랜드':RNAME[res.rating]+' −'+res.fpm+'fpm'):' · 오토랜드'}</div><div id="stp"></div>
     <div class="rw"><div class="c"><span id="rc">0</span><small>여행 수익</small></div><div class="m"><span id="rm">0</span><small>마일</small></div><div>${fmt(f.d)}<small>km</small></div></div>
+    ${S.auto?'':`<div class="sc"><span>이륙 <b>${st3(ms.tk)}</b></span><span>기내 <b>${st3(ms.mid)}</b></span><span>착륙 <b>${hand?st3(3-res.rating):'AUTO'}</b></span><span>도장 <b>${st3(ms.st)}</b></span></div>`}
     <div class="ev">${ev.map((e,i)=>`<div style="animation-delay:${.5+i*.18}s">${e}</div>`).join('')}</div>
     <div class="fact"><b>${b.code} · 덕후 한 줄</b>${b.fact}</div><div class="fact"><b>볼거리 · 먹거리</b>${b.see}</div>
     <button class="btn" id="ok">확인</button>`);
@@ -209,6 +216,15 @@ function info(code){const a=AP[S.cur],b=AP[code],d=code===S.cur?0:GLOBE.km(a,b),
   else if(can)h+=`<button class="btn" id="go">${fmt(d)}km · 이 공항행 항공편 보기</button>`;
   else h+=`<div class="note">여기서 ${fmt(d)}km. 지금 등급으로는 ${fmt(range())}km까지 갈 수 있어요. 중간 공항을 거치거나 등급을 올려 보세요.</div>`;
   openSheet('info',`${b.code} <small>${b.city}</small>`,h);GLOBE.cam.tl=b.lat;GLOBE.cam.to=b.lon;const g=$('go');if(g)g.onclick=()=>{SND.sfx('tap');ticket(mkFlight(code));};}
+/* 공항 미니게임 모음 */
+function arcade(){if(S.arc!==S.cur+'-'+S.n){S.arc=S.cur+'-'+S.n;S.arcP={};}
+  const G=[['xray','🛃','보안 검색','금지 물품만 골라내기'],['bags','🧳','수하물 찾기','벨트에서 내 가방 찾기'],['photo','📷','비행기 사진','뷰파인더 한가운데서 찰칵'],['quiz','🛋','라운지 퀴즈','공항 코드 · 기종 맞히기']];
+  let h='<div class="note">공항마다 게임별로 한 번씩 할 수 있어요. 별 하나에 ₩45. 다음 공항에 도착하면 다시 열립니다.</div>';
+  G.forEach(g=>{const done=g[0]==='quiz'?S.quizAt===S.cur+S.n:S.arcP[g[0]]!==undefined,b=S.best[g[0]];h+=`<button class="opt" data-g="${g[0]}" ${done?'disabled style="opacity:.45"':''}>${g[1]} ${g[2]} <span style="float:right;color:var(--gd)">${done?(g[0]==='quiz'?'완료':st3(S.arcP[g[0]])):'▶'}</span><div style="font-size:12px;font-weight:400;color:var(--mu);margin-top:3px">${g[3]}${b!==undefined?' · 최고 '+st3(b):''}</div></button>`;});
+  h+='<button class="btn2" id="ab">← 전광판으로</button>';openSheet('board','공항 미니게임',h);$('ab').onclick=()=>{SND.sfx('tap');VIEW.board();};
+  $('sb').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const n=b.dataset.g;SND.sfx('tap');if(n==='quiz'){quiz();return;}const A=AIRLINES[(Math.random()*5)|0];
+    MINI.run(n,{type:TY.A20,col:A.col,col2:A.col2,touch:isTouch,sfx:SND.sfx},r=>{last=performance.now();S.arcP[n]=r.stars;if(!r.skip){S.best[n]=Math.max(S.best[n]||0,r.stars);S.stars+=r.stars;S.coins+=r.stars*45;if(r.stars)toast('여행 경비 +₩'+r.stars*45);}
+      for(const A2 of ACHS)if(!S.ach[A2.id]&&A2.v(stats())>=A2.g){S.ach[A2.id]=1;S.coins+=300;toast('🎖 업적: '+A2.n);}save();top();arcade();});});}
 /* 라운지 퀴즈 */
 function quiz(){const r=Math.random,qs=[];const pick=(arr,n,not)=>{const o=[];while(o.length<n){const x=arr[(r()*arr.length)|0];if(x!==not&&!o.includes(x))o.push(x);}return o;};
   for(let i=0;i<5;i++){const k=(r()*4)|0;
@@ -222,7 +238,7 @@ function quiz(){const r=Math.random,qs=[];const pick=(arr,n,not)=>{const o=[];wh
     $('sb').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if($('sb').querySelector('.ok'))return;const k=+b.dataset.k,good=k===Q.a;$('sb').querySelectorAll('.opt')[Q.a].classList.add('ok');if(!good)b.classList.add('bad');
       if(good){ok++;S.quizOk++;S.coins+=35;SND.sfx('ok');top();}else SND.sfx('no');$('qx').textContent=(good?'정답! +₩35 · ':'아쉽다! 정답은 ')+Q.x;
       setTimeout(()=>{i++;if(i<5)show();else{const bonus=ok===5?150:0;S.coins+=bonus;for(const A of ACHS)if(!S.ach[A.id]&&A.v(stats())>=A.g){S.ach[A.id]=1;S.coins+=300;toast('🎖 업적: '+A.n);}save();top();SND.sfx(ok>=4?'fan':'coin');
-          openSheet('board','라운지 퀴즈',`<div class="qq">${ok}/5<small>${ok===5?'만점! 보너스 +₩150':'여행 경비 +₩'+ok*35}</small></div><div class="note">다음 공항의 라운지에서 또 풀 수 있어요.</div><button class="btn" id="qb">전광판으로</button>`);$('qb').onclick=()=>VIEW.board();}},good?900:1900);});};
+          openSheet('board','라운지 퀴즈',`<div class="qq">${ok}/5<small>${ok===5?'만점! 보너스 +₩150':'여행 경비 +₩'+ok*35}</small></div><div class="note">다음 공항의 라운지에서 또 풀 수 있어요.</div><button class="btn" id="qb">전광판으로</button>`);$('qb').onclick=()=>arcade();}},good?900:1900);});};
   show();}
 
 /* ---------------- 지구본 그리기 · 조작 ---------------- */
@@ -251,7 +267,7 @@ function overlay(){
 }
 function frame(t){requestAnimationFrame(frame);const raw=(t-last)/1000,dt=Math.min(.05,raw);last=t;if(dt<=0)return;gt+=dt;
   if(raw>.034&&raw<.5){if(++slow>70){slow=0;GLOBE.lower();}}else slow=Math.max(0,slow-1);
-  if(LAND.running)return;
+  if(LAND.running||MINI.running)return;
   if(FL)updFlight(dt);
   if(!started){GLOBE.cam.to+=dt*5;GLOBE.cam.tl=18;GLOBE.cam.td=wide()?2.9:3.4;GLOBE.cam.tOffY=innerHeight*.12;}
   GLOBE.camUpdate(dt);const utc=S.utc+(FL?(.75+FL.f.h*FL.p):0)+gt/240;GLOBE.draw(gt,GLOBE.sunAt(((utc%24)+24)%24));overlay();}
@@ -276,9 +292,9 @@ function begin(fresh){SND.init();SND.startMusic();SND.sfx('board');if(fresh){S=D
   if(!S.n){toast('SKYLOG에 오신 걸 환영합니다 ✈');setTimeout(()=>toast('전광판에서 첫 항공편을 골라 보세요'),1200);}setTimeout(()=>VIEW.board(),S.n?300:1500);}
 if(hasSave){$('tstart').textContent='이어서 여행하기 · '+S.cur;$('tnew').classList.remove('hide');}
 $('tstart').onclick=()=>begin(false);$('tnew').onclick=()=>{if(confirm('지금까지의 여행 기록을 지우고 처음부터 시작할까요?'))begin(true);};
-LAND.bind();
+LAND.bind();MINI.bind();
 if(!GLOBE.init($('gl'),ov)){$('title').querySelector('p').innerHTML='이 브라우저는 WebGL을 지원하지 않아 지구본을 그릴 수 없습니다.<br>최신 크롬이나 사파리에서 열어 주세요.';$('tstart').disabled=true;}
 const c0=AP[S.cur];GLOBE.cam.lat=GLOBE.cam.tl=18;GLOBE.cam.lon=GLOBE.cam.to=c0.lon-30;GLOBE.cam.dist=GLOBE.cam.td=3.4;
-window.__g={get S(){return S;},set S(v){S=v;},get FL(){return FL;},begin,book,mkFlight,board,arrive,VIEW,info,quiz,stats,save,top,LAND,GLOBE,ticket,get curBoard(){return curBoard;}};
+window.__g={arcade,get S(){return S;},set S(v){S=v;},get FL(){return FL;},begin,book,mkFlight,board,arrive,VIEW,info,quiz,stats,save,top,LAND,GLOBE,ticket,get curBoard(){return curBoard;}};
 requestAnimationFrame(frame);
 })();

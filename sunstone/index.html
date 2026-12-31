@@ -7,7 +7,7 @@
 <title>SKYLOG · 스카이로그 — 세계일주 비행 일지</title>
 <meta name="description" content="진짜 지구본 위를 날아 100곳이 넘는 공항을 누비는 여행 게임. 여권 도장, 비행 기록, 기종 도감, 그리고 버터 랜딩.">
 <meta property="og:title" content="SKYLOG · 스카이로그">
-<meta property="og:description" content="전광판에서 항공편을 고르고, 지구본 위를 날아, 직접 착륙시키고, 여권에 도장을 모으세요.">
+<meta property="og:description" content="이륙, 기내식, 난기류, 착륙, 입국 도장까지 — 미니게임으로 이어지는 세계일주.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -81,6 +81,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .stp{display:block;margin:6px auto;width:190px;height:190px;position:static;animation:stp .5s cubic-bezier(.3,1.6,.5,1) .15s backwards}@keyframes stp{from{transform:scale(2.6) rotate(-14deg);opacity:0}}
 .rw{display:flex;justify-content:space-around;margin:10px 0;text-align:center;font:700 19px var(--m)}.rw small{display:block;font:500 11px var(--k);color:var(--mu)}.rw .c{color:var(--gd)}.rw .m{color:var(--cy)}
 .fact{background:rgba(255,255,255,.05);border:1px solid var(--ln);border-radius:14px;padding:11px 13px;font-size:13.5px;line-height:1.6;margin-top:8px}.fact b{color:var(--am);font-size:11px;letter-spacing:1px;display:block;margin-bottom:2px}
+.sc{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.sc span{font:700 12px var(--k);padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--ln)}.sc b{color:var(--gd);letter-spacing:1px}
 .ev{margin-top:8px;display:flex;flex-direction:column;gap:6px}.ev div{border-radius:12px;padding:9px 12px;font-size:13px;font-weight:700;background:linear-gradient(90deg,rgba(255,215,106,.2),rgba(167,139,255,.16));border:1px solid rgba(255,215,106,.4);animation:pop .4s backwards}
 /* 목록류 */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
@@ -116,12 +117,13 @@ h4{margin:16px 2px 8px;font-size:13px;color:var(--am);letter-spacing:1px;display
 <div id="modal" class="hide"><div id="mc"></div></div>
 <canvas id="land" class="hide"></canvas>
 <div id="title"><div class="lg">SKYLOG</div><div class="sb">세계일주 비행 일지</div>
-  <p>전광판에서 항공편을 고르고, 진짜 지구본 위를 날아,<br>직접 착륙시키고, 여권에 도장을 모으세요.</p>
+  <p>이륙부터 기내식, 난기류, 착륙, 입국 도장까지 —<br>미니게임으로 이어지는 세계일주.</p>
   <button class="btn" id="tstart">여행 시작</button><button class="btn2 hide" id="tnew">처음부터 다시</button></div>
 <script src="js/world.js"></script>
 <script src="js/data.js"></script>
 <script src="js/globe.js"></script>
 <script src="js/land.js"></script>
+<script src="js/mini.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/game.js"></script>
 </body>

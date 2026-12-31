@@ -142,7 +142,7 @@ function draw(){
   // 활공 안내선
   if(s.phase==='app'){c.setLineDash([6,8]);c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=1.5;c.beginPath();c.moveTo(X(140),gy);c.lineTo(X(140-1700),gy-1700*GS*k);c.stroke();c.setLineDash([]);}
   // 비행기
-  const S=Math.min(230,W*.42)*k/ (k>1.2?1.15:1),drop=gearDrop(T,S),py=gy-2-s.alt*k-drop;
+  const S=Math.min(400,W*.52)*k/ (k>1.2?1.15:1),drop=gearDrop(T,S),py=gy-2-s.alt*k-drop;
   c.fillStyle='rgba(0,0,10,.28)';c.beginPath();c.ellipse(X(s.x),gy+2,T.L*S*.42*Math.max(.35,1-s.alt/170),4*Math.max(.4,1-s.alt/170),0,0,TAU);c.fill();
   const pitch=s.phase==='app'?-Math.max(-.02,Math.min(.14,(s.vs+16)*.006+.05)):-Math.max(0,.05-s.roll*.06);
   drawPlane(c,T,{x:X(s.x),y:py,s:S,rot:pitch,col:o.col,col2:o.col2,livery:o.livery,gear:1,lights:night||dusk,t:s.t});

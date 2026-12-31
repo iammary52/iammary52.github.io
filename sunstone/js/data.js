@@ -184,5 +184,7 @@ const ACHS=[
  {id:'quiz',n:'코드 박사',d:'퀴즈 정답 50개',g:50,v:s=>s.quizOk},{id:'moon',n:'달까지',d:'누적 384,400km (지구–달 거리)',g:384400,v:s=>s.km},
  {id:'c30',n:'서른 나라',d:'30개 나라 방문',g:30,v:s=>s.countries},{id:'island',n:'섬 수집가',d:'바다 풍경 공항 20곳 방문',g:20,v:s=>s.seaAp},
  {id:'high',n:'고산병 주의',d:'CUZ · BOG · MEX · ADD 모두 방문',g:4,v:s=>['CUZ','BOG','MEX','ADD'].filter(c=>s.visited[c]).length},
+ {id:'perfect',n:'퍼펙트 플라이트',d:'이륙·기내·착륙·도장을 모두 최고 등급으로 마친 비행',g:1,v:s=>s.perfect},{id:'perfect10',n:'에이스 기장',d:'퍼펙트 플라이트 10회',g:10,v:s=>s.perfect},
+ {id:'star100',n:'별 백 개',d:'미니게임 별 100개 모으기',g:100,v:s=>s.stars},{id:'star500',n:'별 오백 개',d:'미니게임 별 500개 모으기',g:500,v:s=>s.stars},
  {id:'diamond',n:'다이아몬드',d:'다이아몬드 등급 달성',g:4,v:s=>s.tier},{id:'night',n:'밤의 착륙',d:'밤에 직접 착륙 10회',g:10,v:s=>s.nightLand}
 ];
